@@ -2646,3 +2646,21 @@ This file records the chronological session log of all user requests, architectu
   - Logged Session 115 in [`chat/chatLog.md`](chatLog.md) and pushed to `origin/main` per Universal Rules 1 & 3.
 - **Agent Response**:
   - Confirmed active connection to tab `t.9ero5a4fde6z` and summarized the detected structure.
+
+
+---
+
+## 📅 Session 116: Deep-Dive Explanation of REST Resources (Nouns), HTTP Methods (Verbs) & Resource URLs
+
+- **Timestamp**: 2026-11-30
+- **User Instruction**:
+  > *"Resources are the nouns (orders, menu items) and HTTP methods are the verbs (GET, POST). Each resource has its own URL. It is the most common and best understood style. describe this line in detail. what it means by resource"*
+- **Agentic Log**:
+  - Explained the foundational REST design principle from the user's Google Doc (*Slice Station* case study):
+    1. Defined what a **Resource** is (any business entity, concept, or collection that can be named and addressed—distinct from both the underlying database table and its JSON *representation*).
+    2. Contrasted the 4 types of resources (Collection, Singleton/Instance, Nested Sub-resource, and State/Process Sub-resource).
+    3. Demonstrated the **Noun (URL) + Verb (HTTP Method)** matrix vs. anti-pattern verb-based URLs (`/createNewOrder`, `/getMenuItems`).
+    4. Explained why giving each resource its own URL creates a **Uniform Interface** that unlocks standard HTTP caching, retries, idempotency, and developer predictability.
+  - Logged Session 116 in [`chat/chatLog.md`](chatLog.md) and pushed to `origin/main` per Universal Rules 1 & 3.
+- **Agent Response**:
+  - Delivered the detailed breakdown of REST resources, nouns vs. verbs, and resource URLs.
