@@ -2664,3 +2664,18 @@ This file records the chronological session log of all user requests, architectu
   - Logged Session 116 in [`chat/chatLog.md`](chatLog.md) and pushed to `origin/main` per Universal Rules 1 & 3.
 - **Agent Response**:
   - Delivered the detailed breakdown of REST resources, nouns vs. verbs, and resource URLs.
+
+
+---
+
+## 📅 Session 117: Insertion of Detailed REST Resource & HTTP Verb Explanation into Google Doc Tab `t.9ero5a4fde6z`
+
+- **Timestamp**: 2026-11-30
+- **User Instruction**:
+  > *"caan you add these response below thaat line?"*
+- **Agentic Log**:
+  - Located element 45 (`"Resources are the nouns (orders, menu items) and HTTP methods are the verbs (GET, POST). Each resource has its own URL. It is the most common and best understood style."`, `end_index: 5573`) under **3. Pattern 1: REST → What It Is** in Google Doc `1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY` on tab `t.9ero5a4fde6z`.
+  - Authored structured batch payload `rest_resource_ops.json` and executed `gdocs mutate batch 1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY -f rest_resource_ops.json --index 5573 --tab t.9ero5a4fde6z` to insert all 4 subsections, bullet lists, numbered lists, and the styled HTTP Verb + Resource URL table directly below that line.
+  - Verified the resulting structure via `gdocs readonly structure`, logged Session 117 in [`chat/chatLog.md`](chatLog.md), and pushed to `origin/main` per Universal Rules 1 & 3.
+- **Agent Response**:
+  - Confirmed insertion into tab `t.9ero5a4fde6z` with the direct Google Doc link.
