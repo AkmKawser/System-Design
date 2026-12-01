@@ -193,24 +193,23 @@ These rules are permanent operational constraints. The agent must enforce them p
   - The rendering auditor (`engine/scripts/audit_rendering.py`) and agent checks will strictly flag and reject any ASCII art / pseudo-box diagrams.
   - Whenever diagrams are requested or needed in technical manuals, query responses, or study notes, the agent must generate rich, graphical Mermaid diagrams or standalone SVGs—never text-based box drawings.
 
-### Rule 19: Mandatory Pre-Rendered Graphical Diagrams, Native Batch Google Docs Styling & Playwright Visual Verification
-- **Directive**: Rather than leaving raw diagram code blocks directly in documents or relying on unstyled `gdocs mutate import-md` conversions, the agent **MUST**:
-  1. Pre-render all diagrams into crisp, high-resolution `2x` **PNG** images via `engine/scripts/prepare_doc_for_sync.py`.
-  2. Compile Markdown into native styled Google Docs batch operations via `engine/scripts/markdown_to_gdoc_batch.py` and apply with `gdocs mutate batch DOC_ID --replace-all --tab TAB_ID -f batch.json` (producing styled `#e8f0fe` header tables with word-safe 468pt column widths, bordered `#f8fafc` `Roboto Mono` code cards, shaded callout boxes, left-aligned hierarchy headings, and clean figure captions).
-  3. **Always Visually Inspect & Verify in Playwright**: After **every** Google Docs write or sync, the agent **MUST** open the live Google Doc tab URL in **Playwright** (`browser_navigate` + `browser_take_screenshot` across multiple scroll positions) to visually inspect typography, headings, tables, code blocks, callouts, and diagrams, and fix any visual blemishes before concluding the turn.
+### Rule 19: Mandatory Pre-Rendered Graphical Diagram Images in Documents & Pre-Sync Engine Execution
+- **Directive**: Rather than leaving raw diagram code blocks (such as raw ```` ```mermaid ````, ```` ```dot ````, or PlantUML code fences) directly in documents where they display as unrendered code text (especially in Google Docs, external document readers, and published manuals), the agent **MUST** programmatically pre-render all diagrams into crisp, high-resolution visual images (**PNG**) using the local rendering engine (`engine/scripts/prepare_doc_for_sync.py` or Playwright Chromium).
 - **Mandatory Embedding & Layout Hygiene Protocol**:
-  1. **Automated Preparation & Batch Pipeline**:
+  1. **Automated Document Preparation Engine**: Before any Google Docs synchronization (`gdocs mutate import-md`, `gdocs mutate sync`, etc.), the agent **MUST** run:
      ```bash
      python engine/scripts/prepare_doc_for_sync.py <path/to/file.md>
-     git add <images> && git commit && git push origin main
-     python engine/scripts/markdown_to_gdoc_batch.py <path/to/file.md> <batch.json>
-     gdocs mutate batch <DOC_ID> --replace-all --tab <TAB_ID> -f <batch.json>
      ```
-  2. **Image Asset Generation & Constrained Dimensions**: Every diagram is compiled to a 2x device-scale PNG stored in localized `images/` with hyphenated slugs (`01-overview.png`), constrained width (`<= 450pt`), and dedicated newline + `Figure:` caption below it.
-  3. **Hyphenated File Naming Invariant**: Diagram image filenames **MUST strictly use hyphens (`-`), NEVER underscores (`_`)**.
-  4. **Strict LF Line Endings & Zero Raw Markdown Artifacts**: Zero raw backticks, Setext empty headings, centered body headings, mid-word broken table headers, or unstyled code blocks are permitted.
+     This script programmatically enforces all layout, rendering, and typography invariants in a single automated pass.
+  2. **Image Asset Generation & Constrained Dimensions**: Every diagram is compiled and rendered to a 2x device-scale PNG stored in the topic's localized `images/` directory (e.g. `output/query_<topic>/images/<diagram-slug>.png`). Diagrams are rendered with width constrained (~850px) and vertical layout (`flowchart TD`) to prevent microscopic ribbon downscaling in portrait documents.
+  3. **Hyphenated File Naming Invariant**: Diagram image filenames **MUST strictly use hyphens (`-`), NEVER underscores (`_`)** (e.g., `01-overview-taxonomy.png`, `02-mvc-pattern.png`). Underscores in markdown image URLs cause markdown parsers (such as Goldmark and CommonMark) to misinterpret pairs of underscores as emphasis/italics (`\_`), breaking image path resolution during document ingestion.
+  4. **Image Isolation & Dedicated Divider**: Every standalone image must exist on its own dedicated paragraph followed by a horizontal divider (`\n\n---\n\n`), preventing inline image-text paragraph concatenation and preventing text/headings from wrapping awkwardly beside images.
+  5. **Removal of Pre-Heading Dividers**: Bare horizontal rules (`---`) directly preceding ATX headings (`#`) must be removed, preventing Goldmark/Drive API from interpreting them as Setext heading underlines that produce empty headings (`HEADING_2 ""` / `HEADING_3 ""`).
+  6. **Strict LF Line Endings**: Documents must use UNIX-style line endings (`\n`), eliminating carriage returns (`\r\n`) to prevent Google Drive UTF-16 character offset drift during batch text mutations.
+  7. **Zero Raw Diagram Code in Google Docs**: Google Docs receives native visual PNG images on dedicated blocks, ensuring reader-facing documents display publication-grade architectural schematics with zero unrendered code blocks.
 - **Enforcement**:
-  - Audited via `engine/scripts/audit_rendering.py` locally AND verified visually via Playwright screenshots on every Google Docs update.
+  - The rendering auditor (`engine/scripts/audit_rendering.py`) and agent verification checks strictly enforce that query manuals and study guides embed rendered graphical image assets that resolve on disk, without ASCII art, unquoted special characters, or missing divider rules.
+  - Whenever synchronizing to Google Docs, running `python engine/scripts/prepare_doc_for_sync.py <file>` is mandatory.
 
 ---
 

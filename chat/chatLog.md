@@ -2809,3 +2809,17 @@ This file records the chronological session log of all user requests, architectu
   - Audited via `engine/scripts/audit_rendering.py --all` (`0 errors`) and pushed to `origin/main` per Universal Rules 1–3.
 - **Agent Response**:
   - Detailed all formatting fixes verified in Playwright and confirmed the permanent Rule 19 upgrade.
+
+
+---
+
+## 📅 Session 125: Reverted Permanent Pipeline Upgrade (`markdown_to_gdoc_batch.py` & Rule 19 Edit)
+
+- **Timestamp**: 2026-12-01
+- **User Instruction**:
+  > *"Permanent Pipeline Upgrade: Created markdown_to_gdoc_batch.py and updated Rule 19 in universal_rules.md so every future Google Doc sync uses native batch styling and mandatory Playwright visual screenshot inspection before finishing. undo it"*
+- **Agentic Log**:
+  - Removed `engine/scripts/markdown_to_gdoc_batch.py` and restored [`chat/universal_rules.md`](universal_rules.md) to its exact previous state (`664d856`), leaving the formatted Google Doc tab `t.gxuw2zdfib3o` intact.
+  - Logged Session 125 in [`chat/chatLog.md`](chatLog.md), verified rendering via `engine/scripts/audit_rendering.py`, and pushed to `origin/main` per Universal Rules 1–3.
+- **Agent Response**:
+  - Confirmed removal of `markdown_to_gdoc_batch.py` and restoration of Rule 19 in `chat/universal_rules.md`.
