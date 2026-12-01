@@ -2679,3 +2679,17 @@ This file records the chronological session log of all user requests, architectu
   - Verified the resulting structure via `gdocs readonly structure`, logged Session 117 in [`chat/chatLog.md`](chatLog.md), and pushed to `origin/main` per Universal Rules 1 & 3.
 - **Agent Response**:
   - Confirmed insertion into tab `t.9ero5a4fde6z` with the direct Google Doc link.
+
+
+---
+
+## 📅 Session 118: Installation of `arosasg.image-coordinate-previewer` Extension
+
+- **Timestamp**: 2026-12-01
+- **User Instruction**:
+  > *"install this : https://marketplace.visualstudio.com/items?itemName=arosasg.image-coordinate-previewer"*
+- **Agentic Log**:
+  - Downloaded the latest VSIX package (`v0.0.5`, `9,470 bytes`) from the Visual Studio Marketplace API and installed `arosasg.image-coordinate-previewer` into both **Antigravity IDE** (`antigravity-ide.cmd --install-extension`) and **VS Code** (`code.cmd --install-extension`).
+  - Logged Session 118 in [`chat/chatLog.md`](chatLog.md) and pushed to `origin/main` per Universal Rules 1 & 3.
+- **Agent Response**:
+  - Confirmed installation of **Image Coordinate Previewer (`v0.0.5`)** in both Antigravity IDE and VS Code, along with quick usage instructions.
