@@ -2722,3 +2722,19 @@ This file records the chronological session log of all user requests, architectu
   - Logged Session 120 in [`chat/chatLog.md`](chatLog.md) and pushed to `origin/main` per Universal Rules 1 & 3.
 - **Agent Response**:
   - Recommended **`0.FUNDAMENTALS` → `Security, Identity & Access Management (IAM)`** with a concise outline of what belongs inside it.
+
+
+---
+
+## 📅 Session 121: Scaffolding `Security and IAM` & Adding Module 0.9 to Master Curriculum
+
+- **Timestamp**: 2026-12-01
+- **User Instruction**:
+  > *"yes do it"*
+- **Agentic Log**:
+  - Scaffolded canonical leaf directory [`topics/0.FUNDAMENTALS/Security and IAM/`](../topics/0.FUNDAMENTALS/Security%20and%20IAM/) with `template/template.md`, `Data_Ingestion/` (`Books/`, `Courses/`, `Random/`), and `output/`.
+  - Added **Module 0.9: Security, Identity & Access Management (IAM)** to [`topics/outline/outline.md`](../topics/outline/outline.md) (including Mermaid architecture node `F_SEC` and 6 sub-syllabi covering CIA/STRIDE, AuthN across OS/DB/Web/Passkeys/mTLS, Stateful Sessions & Stateless JWT/PASETO/Macaroons, OAuth 2.0/OIDC/SAML, AuthZ ACL/RBAC/ABAC/ReBAC/OPA/RLS, and Applied Cryptography/Vault/SPIFFE).
+  - Synchronized [`index.md`](../index.md) (Rule 12) and the canonical repository tree in [`chat/universal_rules.md`](universal_rules.md) (Rule 8).
+  - Verified zero rendering violations via `engine/scripts/audit_rendering.py --all` and committed/pushed to `origin/main` per Universal Rules 1–3.
+- **Agent Response**:
+  - Confirmed creation of `topics/0.FUNDAMENTALS/Security and IAM/` and integration of Module 0.9 into the master curriculum.

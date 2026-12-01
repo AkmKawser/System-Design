@@ -33,6 +33,7 @@ flowchart TD
         F_STACK["0.6 Technology Stack Selection Guide"]
         F_API["0.7 API Architecture and Design"]
         F_NET["0.8 Computer Networking for Distributed Systems"]
+        F_SEC["0.9 Security, Identity & Access Management (IAM)"]
     end
 
     subgraph L1_SUB["1.LLD Core Modules"]
@@ -253,6 +254,36 @@ flowchart TD
      - Virtual Private Clouds (VPCs), public and private subnets, NAT Gateways, Internet Gateways.
      - Overlay networks (VXLAN) in container orchestration (Kubernetes CNI).
      - SYN flood defenses (`syncookies`), DDoS mitigation, network packet analysis (`tcpdump`, Wireshark), diagnostic CLI tooling (`ping`, `traceroute`, `ss`, `dig`).
+
+---
+
+### Module 0.9: Security, Identity & Access Management (IAM)
+- **Directory**: [`topics/0.FUNDAMENTALS/Security and IAM/`](../0.FUNDAMENTALS/Security%20and%20IAM/)
+- **Detailed Topics Discussed**:
+  1. **Core Security Principles & Threat Modeling**:
+     - Confidentiality, Integrity, and Availability (CIA Triad), Defense in Depth, Principle of Least Privilege, and Zero-Trust Architecture.
+     - STRIDE Threat Modeling (Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege).
+  2. **Authentication (AuthN — Proving Identity Across All Systems)**:
+     - Knowledge, Possession, and Inherence factors; Password storage invariants (`Argon2id`, `BCrypt`, `scrypt`, unique cryptographic salts, peppering).
+     - Multi-Factor Authentication (MFA): TOTP / HOTP (RFC 6238), hardware security keys, and phishing-resistant **Passkeys / WebAuthn (FIDO2)**.
+     - Non-Web & Infrastructure AuthN: OS login (`PAM`), SSH public-key authentication, Kerberos tickets (Active Directory), database authentication (`SCRAM-SHA-256`), and X.509 client certificates (**Mutual TLS / mTLS**).
+  3. **Session & Token Mechanics**:
+     - **Stateful Sessions**: Opaque high-entropy session IDs stored in `HttpOnly; Secure; SameSite` cookies backed by Redis/DB, instant server-side revocation.
+     - **Stateless Bearer Tokens**: **JSON Web Tokens (JWT, RFC 7519)** (`Header.Payload.Signature`), symmetric (`HS256`) vs. asymmetric (`RS256` / `ES256` + JWKS) verification, Short-Lived Access Tokens + Refresh Token Rotation, Redis `jti` denylists.
+     - **Modern Token Alternatives**: **PASETO** (`v4.local` / `v4.public`), Opaque OAuth tokens + Token Introspection (RFC 7662 / Phantom Token Pattern), API Keys, HMAC Request Signing (AWS SigV4), and attenuable capability tokens (**Macaroons & Biscuits**).
+  4. **Federated Identity, Delegation & Single Sign-On (SSO)**:
+     - **OAuth 2.0 (RFC 6749 / OAuth 2.1)**: Authorization Code Flow with PKCE, Client Credentials Flow (M2M), Device Code Flow.
+     - **OpenID Connect (OIDC)**: Identity layer (`id_token`, `/userinfo`) built atop OAuth 2.0.
+     - **Enterprise SSO**: **SAML 2.0** XML assertions, SCIM automated user provisioning/deprovisioning.
+  5. **Authorization Models (AuthZ — Enforcing Permissions)**:
+     - **Access Control Lists (ACLs)**: OS filesystem permissions (`rwx`, POSIX ACLs) and network/resource ACLs.
+     - **Role-Based Access Control (RBAC)**: Users → Roles → Permissions, hierarchical roles, avoiding role explosion.
+     - **Attribute-Based Access Control (ABAC)**: Dynamic policy evaluation over user, resource, action, and environment attributes.
+     - **Relationship-Based Access Control (ReBAC / Google Zanzibar)**: Graph-based fine-grained permissions (SpiceDB, OpenFGA) for shared documents, folders, and organizations.
+     - **Externalized Policy Engines & Data-Layer AuthZ**: Open Policy Agent (**OPA / Rego**), AWS Cedar, and PostgreSQL **Row-Level Security (RLS)** preventing Broken Object-Level Authorization (BOLA / IDOR).
+  6. **Applied Cryptography, Secrets & Workload Identity**:
+     - Symmetric encryption (`AES-256-GCM`, `ChaCha20-Poly1305`), Asymmetric encryption (`RSA`, `X25519` / `Ed25519`), Envelope Encryption with KMS / HSMs.
+     - Centralized Secrets Management (HashiCorp Vault, dynamic short-lived database credentials, automated key rotation) and **SPIFFE / SPIRE** cryptographic workload identity.
 
 ---
 

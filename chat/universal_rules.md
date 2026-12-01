@@ -258,7 +258,8 @@ System-Design/
     │   ├── Design System [Front End]/
     │   ├── Select Technology Stack/
     │   ├── API Architecture and Design/      # Terminal Leaf: template/, Data_Ingestion/Courses/, output/
-    │   └── Networking/                       # Terminal Leaf: template/, Data_Ingestion/Courses/, output/
+    │   ├── Networking/                       # Terminal Leaf: template/, Data_Ingestion/Courses/, output/
+    │   └── Security and IAM/                 # Terminal Leaf: template/, Data_Ingestion/, output/
     │
     ├── 1.LLD/                                # Low-Level Design Root
     │   ├── DESIGN_PATTERNS/                  # Terminal Leaf: template/, Data_Ingestion/, output/
