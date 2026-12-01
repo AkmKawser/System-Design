@@ -259,6 +259,7 @@ flowchart TD
 
 ### Module 0.9: Security, Identity & Access Management (IAM)
 - **Directory**: [`topics/0.FUNDAMENTALS/Security and IAM/`](../0.FUNDAMENTALS/Security%20and%20IAM/)
+- **Core Deliverable**: [`Security_and_IAM.md`](../0.FUNDAMENTALS/Security%20and%20IAM/output/Note_version-1_Security_and_IAM/Security_and_IAM.md)
 - **Detailed Topics Discussed**:
   1. **Core Security Principles & Threat Modeling**:
      - Confidentiality, Integrity, and Availability (CIA Triad), Defense in Depth, Principle of Least Privilege, and Zero-Trust Architecture.

@@ -110,11 +110,16 @@ System-Design/
     │   │   ├── Data_Ingestion/               # Courses: Udemy Fundamentals of Backend Engineering
     │   │   └── output/
     │   │       └── Note_version-1_API_Architecture_and_Design/ # API_Architecture_and_Design.md
-    │   └── Networking/                       # Terminal Leaf: OSI, TCP/IP, Sockets, TLS, epoll
+    │   ├── Networking/                       # Terminal Leaf: OSI, TCP/IP, Sockets, TLS, epoll
+    │   │   ├── template/                     # template.md (custom blueprints)
+    │   │   ├── Data_Ingestion/               # Courses: Udemy Fundamentals of Network Engineering
+    │   │   └── output/
+    │   │       └── Note_version-1_Networking/ # Networking.md
+    │   └── Security and IAM/                 # Terminal Leaf: AuthN, AuthZ, JWT, OAuth2/OIDC, Crypto, Zero-Trust
     │       ├── template/                     # template.md (custom blueprints)
-    │       ├── Data_Ingestion/               # Courses: Udemy Fundamentals of Network Engineering
+    │       ├── Data_Ingestion/               # Books, Courses & Random sources
     │       └── output/
-    │           └── Note_version-1_Networking/ # Networking.md
+    │           └── Note_version-1_Security_and_IAM/ # Security_and_IAM.md
     │
     ├── 1.LLD/                                # Low-Level Design Root
     │   └── DESIGN_PATTERNS/                  # Terminal Leaf: Gang of Four & Modern Design Patterns
@@ -149,6 +154,7 @@ All investigative queries, multi-skill syntheses, and architectural deliverables
 | **`ARCH-STYLE-002`** | `1. Architecture Styles` | **MVC and MVT in Software Architecture Classification** | Definitive taxonomy analysis: Why MVC/MVT are Technical Partitioning presentation patterns within the Layered Monolith, not standalone macro styles | [`002_mvc_mvt_in_architectural_styles_classification.md`](topics/0.FUNDAMENTALS/Software%20Architecture%20and%20Modeling/1.ARCHITECTURE/1.%20Architecture%20Styles/output/query_Architecture_Styles/002_mvc_mvt_in_architectural_styles_classification.md) |
 | **`API-NOTE-001`** | `API Architecture` | **API Architecture and Engineering: The Definitive Unified Guide** | End-to-end master curriculum covering protocols (HTTP/1-3, gRPC, GraphQL), contract design (OpenAPI), idempotency, LLD Java 21, HLD Gateways, rate limiting, and OAuth2 | [`API_Architecture_and_Design.md`](topics/0.FUNDAMENTALS/API%20Architecture%20and%20Design/output/Note_version-1_API_Architecture_and_Design/API_Architecture_and_Design.md) |
 | **`NET-NOTE-001`** | `Networking` | **Computer Networking for Systems & Distributed Architecture** | Definitive master guide covering OSI 7-layer vs TCP/IP, Ethernet, ARP, IPv4/IPv6, CIDR, NAT, TCP flow/congestion control, TLS 1.3, DNS, BSD sockets, epoll, VPCs, and packet tools | [`Networking.md`](topics/0.FUNDAMENTALS/Networking/output/Note_version-1_Networking/Networking.md) |
+| **`SEC-NOTE-001`** | `Security and IAM` | **Security, Identity & Access Management (IAM): The Definitive Guide** | Complete master guide covering Zero-Trust, STRIDE, AuthN (Argon2id, Passkeys/WebAuthn, Kerberos, mTLS), JWT & PASETO/Phantom Tokens, OAuth 2.1/OIDC/SAML/SCIM, AuthZ (ACL/RBAC/ABAC/ReBAC Zanzibar, OPA, PostgreSQL RLS), Java 21 3-tier LLD, Envelope Encryption, Vault & SPIFFE/SPIRE | [`Security_and_IAM.md`](topics/0.FUNDAMENTALS/Security%20and%20IAM/output/Note_version-1_Security_and_IAM/Security_and_IAM.md) |
 | **`FRAME-NOTE-001`** | `Science of Language Frameworks` | **Science of Language Frameworks, Backend Engineering & Project Types** | Language-agnostic comparison across 9 major frameworks (Laravel, Django, Flask, FastAPI, Spring Boot, Express, NestJS, Fastify, Next.js) spanning 35 core architectural topics | [`Science_of_Language_Frameworks.md`](topics/0.FUNDAMENTALS/Science%20of%20Language%20Frameworks%20[Backend]/output/Note_version-1_Science_of_Language_Frameworks/Science_of_Language_Frameworks.md) |
 | **`HLD-NOTE-001`**| `HLD_Overview` | **High-Level Design Overview & Distributed Systems Roadmap** | Foundations of large-scale architecture, distributed consensus, caching, microservices | [`HLD_Overview.md`](topics/2.HLD/HLD_Overview/output/Note_version-1_HLD_Overview/HLD_Overview.md) |
 

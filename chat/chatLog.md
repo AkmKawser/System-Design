@@ -2738,3 +2738,25 @@ This file records the chronological session log of all user requests, architectu
   - Verified zero rendering violations via `engine/scripts/audit_rendering.py --all` and committed/pushed to `origin/main` per Universal Rules 1–3.
 - **Agent Response**:
   - Confirmed creation of `topics/0.FUNDAMENTALS/Security and IAM/` and integration of Module 0.9 into the master curriculum.
+
+
+---
+
+## 📅 Session 122: Authoring Complete Publication-Grade `Security_and_IAM.md` Master Manual
+
+- **Timestamp**: 2026-12-01
+- **User Instruction**:
+  > *"now add all the content "*
+- **Agentic Log**:
+  - Authored the definitive, publication-grade study guide [`Security_and_IAM.md`](../topics/0.FUNDAMENTALS/Security%20and%20IAM/output/Note_version-1_Security_and_IAM/Security_and_IAM.md) covering all 6 sub-modules of **Module 0.9: Security, Identity & Access Management (IAM)**:
+    1. **Part 1**: Core Security Principles, CIA Triad + Non-Repudiation, Zero-Trust vs. Castle-and-Moat, and STRIDE Threat Modeling Matrix.
+    2. **Part 2**: Authentication (AuthN) across all systems (`Argon2id` + KMS peppering, TOTP vs. phishing-resistant Passkeys/WebAuthn FIDO2, Linux `PAM`, SSH `Ed25519`, Kerberos KDC/TGT/TGS, PostgreSQL `SCRAM-SHA-256`, and `mTLS`).
+    3. **Part 3**: Session & Token Mechanics (`__Host-` Stateful Redis Cookies, Complete **JWT RFC 7519** Deep Dive with `RS256`/JWKS & Refresh Token Rotation, plus PASETO, Phantom Token Pattern, API Keys, AWS SigV4 HMAC, and Macaroons/Biscuits).
+    4. **Part 4**: Federated Identity & SSO (OAuth 2.1 Authorization Code + PKCE, Client Credentials, Device Flow, OIDC `id_token` vs. `access_token`, SAML 2.0 vs. OIDC, and SCIM 2.0 automated lifecycle).
+    5. **Part 5**: Authorization Models (Preventing BOLA/IDOR, ACLs, RBAC, ABAC, **ReBAC / Google Zanzibar** tuples & Zookies, Open Policy Agent Rego, PostgreSQL Row-Level Security `RLS`, and full **Rule 9 3-Tier Java 21 -> UML -> JVM Heap** mapping).
+    6. **Part 6**: Applied Cryptography (`AES-256-GCM`, `XChaCha20-Poly1305`, `Ed25519`, constant-time comparisons), KMS/HSM **Envelope Encryption**, **HashiCorp Vault** dynamic database leases, and **SPIFFE/SPIRE** secretless X.509 workload identity.
+  - Executed `engine/scripts/prepare_doc_for_sync.py` (Rule 19): compiled all **12 architecture & sequence diagrams** into 2x high-DPI PNGs in localized `images/`.
+  - Updated [`README.md`](../README.md) (`SEC-NOTE-001`, Rule 11), [`index.md`](../index.md) (Rule 12), and [`topics/outline/outline.md`](../topics/outline/outline.md) (Rule 15).
+  - Verified 100% pass via `engine/scripts/audit_rendering.py --all` (`0 errors`) and pushed to `origin/main` per Universal Rules 1–3.
+- **Agent Response**:
+  - Delivered summary and direct links to the newly authored `Security_and_IAM.md` manual and its 12 pre-rendered architectural diagrams.
