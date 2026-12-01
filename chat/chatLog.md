@@ -2707,3 +2707,18 @@ This file records the chronological session log of all user requests, architectu
   - Logged Session 119 in [`chat/chatLog.md`](chatLog.md) and pushed to `origin/main` per Universal Rules 1 & 3.
 - **Agent Response**:
   - Delivered a clear breakdown with concrete non-API examples and a summary comparison table.
+
+
+---
+
+## 📅 Session 120: Single Best Topic Placement for Authentication & Authorization (IAM)
+
+- **Timestamp**: 2026-12-01
+- **User Instruction**:
+  > *"so where should i put these c oncept in system design"*
+- **Agentic Log**:
+  - Followed the user's standing preference to recommend the **single best topic**.
+  - Recommended **`0.FUNDAMENTALS` → `Security, Identity & Access Management (IAM)`** as a standalone Fundamentals module rather than burying AuthN/AuthZ inside `API Architecture` or `2.HLD`, because identity and access control apply universally across OS, databases, monoliths, APIs, and distributed systems.
+  - Logged Session 120 in [`chat/chatLog.md`](chatLog.md) and pushed to `origin/main` per Universal Rules 1 & 3.
+- **Agent Response**:
+  - Recommended **`0.FUNDAMENTALS` → `Security, Identity & Access Management (IAM)`** with a concise outline of what belongs inside it.
