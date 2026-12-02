@@ -2952,3 +2952,20 @@ This file records the chronological session log of all user requests, architectu
   - Logged Session 132 in [`chat/chatLog.md`](chatLog.md) and pushed to `origin/main` per Universal Rules 1–3.
 - **Agent Response**:
   - Presented the full rule-by-rule audit scorecard and summary of all applied fixes with clickable links to the Google Doc tab and local guide.
+
+
+---
+
+## 📅 Session 133: Fixing Table Left-Shift on Wide Document Canvas (`468pt -> 698pt`) & Updating Rule 19.9
+
+- **Timestamp**: 2026-12-02
+- **User Instruction**:
+  > *"why tables are not fixed? not alined in middle?"*
+- **Agentic Log**:
+  - Audited table widths across all sibling tabs of `1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY` via `gdocs readonly dump-body` (`t.logrt8pr6i27`, `t.xlbamg66amln`, `t.phw4j6k2ho0c`, `t.3s5nke7l9gns`).
+  - Identified the exact root cause: this document uses a **`698.0 pt`** active printable width (and **`600 pt`** centered charts in sibling tabs), whereas all `15` tables & code cards in `Security_and_IAM` (`t.gxuw2zdfib3o`) had been hardcoded to **`468.0 pt`** (`8.5x11` 1-inch margin width). Because Google Docs API `v1` defaults tables to left alignment and leaves `230 pt` of trailing space to the right of `468 pt` tables, every table appeared left-shifted instead of spanning symmetrically across the center of the page.
+  - Applied a `74`-op batch update (`scale_698_batch.json`) scaling **all `15` tables & code cards** proportionally from `468.0 pt` to exact **`698.0 pt`** (`updateTableColumnProperties`) and scaling all **`11` charts** to **`600.0 pt`** centered (`566.0×480.0 pt` for tall diagram `08`), matching all sibling tabs.
+  - Updated **Rule 19.9** in [`chat/universal_rules.md`](universal_rules.md) to mandate checking each target Google Doc's active printable width (`698.0 pt` on wide/pageless docs vs. `468.0 pt` on standard 1-inch Letter) so tables never ship narrower than the document canvas.
+  - Verified exact `698.0 pt` widths on all `15` tables and `CENTER` `600.0 pt` geometry on all `11` charts, ran `engine/scripts/audit_rendering.py`, and pushed to `origin/main` per Universal Rules 1–3.
+- **Agent Response**:
+  - Explained the exact `468 pt` vs. `698 pt` width mismatch that caused tables to appear left-aligned, confirmed all 15 tables now span `698.0 pt` edge-to-edge and all 11 charts sit centered at `600.0 pt`, and confirmed Rule 19.9 update.
