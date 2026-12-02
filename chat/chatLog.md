@@ -2899,3 +2899,18 @@ This file records the chronological session log of all user requests, architectu
   - Verified structure via `gdocs readonly structure` (strictly adhering to Rule 19.8 — zero Playwright browser inspection), ran `engine/scripts/audit_rendering.py`, and pushed to `origin/main` per Universal Rules 1–3.
 - **Agent Response**:
   - Delivered a clear, conversational, first-principles explanation of IAM directly in chat alongside the expanded explanatory sections in `Security_and_IAM.md` and Google Doc tab `t.gxuw2zdfib3o`.
+
+
+---
+
+## 📅 Session 130: Codifying Mandatory Middle (Center) Alignment for All Tables & Charts (Rule 19.9)
+
+- **Timestamp**: 2026-12-02
+- **User Instruction**:
+  > *"make a rule while updating in the doc always aline all the tables aand c hars in the middle"*
+- **Agentic Log**:
+  - Codified **Rule 19.9 (Mandatory Middle / Center Alignment for All Tables & Charts)** in [`chat/universal_rules.md`](universal_rules.md), requiring every chart/diagram image, figure caption, and pre-table anchor block (plus native table centering / symmetric full-column width where supported) to be aligned in the middle (`CENTER`) on all document updates.
+  - Applied `42` `alignment: "CENTER"` operations across all `13` charts/diagrams, `13` figure captions, and `16` pre-table anchor blocks in Google Doc `1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY` (`t.gxuw2zdfib3o`).
+  - Verified zero rendering errors via `engine/scripts/audit_rendering.py` and pushed to `origin/main` per Universal Rules 1–3.
+- **Agent Response**:
+  - Confirmed Rule 19.9 in `chat/universal_rules.md` and confirmed middle (`CENTER`) alignment applied across all tables, charts, and figure captions in Google Doc tab `t.gxuw2zdfib3o` (with a quick note on Google Docs REST API's table-level `TableStyle` behavior).
