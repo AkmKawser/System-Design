@@ -193,7 +193,7 @@ Legacy enterprise networks relied on the **"Castle-and-Moat"** model: any traffi
 
 **Zero-Trust Architecture (NIST SP 800-207)** eliminates implicit network trust: **location on a private subnet grants zero privilege**. Every single request—external or internal—must be mutually authenticated, encrypted in transit, and explicitly authorized.
 
-![1.4. Perimeter Security vs. Zero-Trust Architecture Architecture Diagram](images/01-14-perimeter-security-vs-zero-trust-arch.svg)
+![1.4. Perimeter Security vs. Zero-Trust Architecture Diagram](images/01-14-perimeter-security-vs-zero-trust-arch.svg)
 
 ---
 
@@ -280,6 +280,8 @@ Most people assume adding a 6-digit Google Authenticator (`TOTP`) or SMS code ma
 ---
 
 ### 2.5. Non-Web & Infrastructure Authentication (OS, SSH, Kerberos, DB, mTLS)
+
+Authentication extends far beyond HTTP cookies and web logins—every operating system, shell, network directory, database, and internal service mesh relies on specialized cryptographic protocols:
 
 1. **Operating Systems (`PAM` — Pluggable Authentication Modules)**:
    Linux decouples login applications (`login`, `sshd`, `sudo`) from authentication mechanisms via `/etc/pam.d/` stacks (`pam_unix.so` checking `/etc/shadow`, `pam_u2f.so` checking YubiKeys, `pam_sss.so` checking enterprise directories).
@@ -483,6 +485,8 @@ When Sara opens `doc:api_roadmap`, the ReBAC engine traverses the graph (`doc:ap
 > **The NewEnemy Problem & `Zookies`**: In distributed ReBAC (Google Zanzibar), if Alice removes Bob from an ACL *and immediately* posts secret content to the document, stale replica caches must never let Bob read the new content using the old cached ACL. Zanzibar solves this using **Zookies** (consistency tokens backed by Spanner TrueTime timestamps stored alongside content revisions) enforcing `at_least_as_fresh` causal read consistency.
 
 ### 5.6. Master Authorization Paradigm Comparison Matrix
+
+Choosing the right authorization model depends on whether your permissions attach to static job roles, dynamic contextual attributes, or recursive resource-sharing graphs. Compare the four core paradigms side by side below:
 
 | Dimension | ACL | RBAC | ABAC | ReBAC (Zanzibar) |
 | :--- | :--- | :--- | :--- | :--- |
