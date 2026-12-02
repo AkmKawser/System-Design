@@ -3006,3 +3006,17 @@ This file records the chronological session log of all user requests, architectu
   - Verified post-update alignment/widths via `gdocs readonly dump-body` (Rule 19.8 compliant, zero Playwright checks), ran `engine/scripts/audit_rendering.py --all`, logged Session 135 in [`chat/chatLog.md`](chatLog.md), and pushed to `origin/main` per Universal Rules 1–3.
 - **Agent Response**:
   - Confirmed full population and verification of Google Doc `Outline.` tab (`t.avot8g27g9t9`) synced from `topics/` with clickable links to both the Google Doc tab and updated repository files.
+
+
+---
+
+## 📅 Session 136: Explaining Where Microservices Fall in System Design & This Curriculum
+
+- **Timestamp**: 2026-12-03
+- **User Instruction**:
+  > *"where does microservice fall in system design"*
+- **Agentic Log**:
+  - Reviewed [`topics/outline/outline.md`](../topics/outline/outline.md), [`003_complete_architectural_styles_catalog.md`](../topics/0.FUNDAMENTALS/Software%20Architecture%20and%20Modeling/1.ARCHITECTURE/1.%20Architecture%20Styles/output/query_Architecture_Styles/003_complete_architectural_styles_catalog.md), and [`002_architectural_styles_vs_architecture_patterns_vs_design_patterns.md`](../topics/0.FUNDAMENTALS/Software%20Architecture%20and%20Modeling/1.ARCHITECTURE/2.%20Architecture%20Patterns/output/query_Architecture_Patterns/002_architectural_styles_vs_architecture_patterns_vs_design_patterns.md) to verify how Microservices is classified conceptually and inside the repository hierarchy.
+  - Audited via `engine/scripts/audit_rendering.py`, logged Session 136 in [`chat/chatLog.md`](chatLog.md), and pushed to `origin/main` per Universal Rules 1–3.
+- **Agent Response**:
+  - Explained cleanly both **where Microservices fits in software engineering taxonomy** (an **Architectural Style**, NOT a design pattern or single HLD infrastructure component, sitting at the top level alongside Monolithic, Modular Monolith, Layered, and Event-Driven styles) and **where it maps across this repository's 3-pillar curriculum** (`0.FUNDAMENTALS` Module `0.3` for macro definition & trade-offs, `1.LLD` for the internals inside each service, and `2.HLD` Modules `2.1–2.8` for the distributed mechanics that keep a microservices fleet alive), plus when NOT to use Microservices (*Distributed Monolith* trap).
