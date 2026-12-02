@@ -7,6 +7,11 @@
 
 ## Table of Contents
 
+0. [Foundations: What Is Identity and Access Management (IAM)?](#0-foundations-what-is-identity-and-access-management-iam)
+   - [0.1. Core Definition & Mental Model](#01-core-definition--mental-model)
+   - [0.2. Core Building Blocks of IAM](#02-core-building-blocks-of-iam)
+   - [0.3. The 4 Pillars of IAM & Runtime Control Plane](#03-the-4-pillars-of-iam--runtime-control-plane)
+   - [0.4. Workforce IAM vs. Customer IAM (CIAM) vs. Workload IAM](#04-workforce-iam-vs-customer-iam-ciam-vs-workload-iam)
 1. [Part 1: Core Security Principles, Zero-Trust & STRIDE Threat Modeling](#1-part-1-core-security-principles-zero-trust--stride-threat-modeling)
    - [1.1. First Principles: Security Beyond Web APIs](#11-first-principles-security-beyond-web-apis)
    - [1.2. The CIA Triad & Non-Repudiation](#12-the-cia-triad--non-repudiation)
@@ -43,6 +48,58 @@
    - [6.2. Envelope Encryption with KMS / HSM](#62-envelope-encryption-with-kms--hsm)
    - [6.3. Centralized Secrets Management & Dynamic Leases (HashiCorp Vault)](#63-centralized-secrets-management--dynamic-leases-hashicorp-vault)
    - [6.4. Zero-Trust Workload Identity (SPIFFE / SPIRE)](#64-zero-trust-workload-identity-spiffe--spire)
+
+## 0. Foundations: What Is Identity and Access Management (IAM)?
+
+### 0.1. Core Definition & Mental Model
+
+**Identity and Access Management (IAM)** is the foundational security framework, policy architecture, and operational lifecycle that guarantees **the right principals (humans, services, and devices) have the right level of access to the right resources, at the right time, for the right reasons—and nothing more**.
+
+At runtime, every IAM system in software engineering reduces to evaluating one deterministic four-part security question:
+
+```text
+Can [Principal / WHO] perform [Action / WHAT] on [Resource / WHICH OBJECT] under [Context / CONDITIONS]? -> ALLOW or DENY
+```
+
+**Intuitive Real-World Analogy (Hospital Smart-Badge System)**:
+1. **Identity Lifecycle (Provisioning)**: When Dr. Sara joins Cardiology, HR registers her profile and issues a cryptographic smart badge; the instant her contract ends, deprovisioning revokes her badge across every building door simultaneously.
+2. **Authentication (AuthN — Proving Identity)**: At the entrance turnstile, Dr. Sara taps her badge and scans her fingerprint to prove she is genuinely Dr. Sara.
+3. **Authorization (AuthZ — Enforcing Permissions)**: Her verified badge unlocks the Cardiology Ward and Patient Records terminal, while denying entry to the Pharmacy Narcotics Vault.
+4. **Audit & Governance**: Every door swipe (allowed or denied) is written to an immutable security log for compliance and anomaly detection.
+
+### 0.2. Core Building Blocks of IAM
+
+| IAM Primitive | Precise Engineering Meaning | Concrete System Examples |
+| :--- | :--- | :--- |
+| **Principal (Subject / Actor)** | Any human user, automated workload, or external client requesting an operation | Customer `usr_42`, Admin `sara@acme.com`, Kubernetes pod `ledger-worker`, GitHub Actions runner |
+| **Identifier vs. Credential** | An **Identifier** *claims* identity; a **Credential** *cryptographically proves* it | Identifier: `usr_42` or `spiffe://...` vs. Credential: `Argon2id` password, `Ed25519` Passkey, `X.509` cert, `JWT` |
+| **Resource (Object)** | Any protected digital asset, endpoint, or state container in the system | `PostgreSQL` row `order:991`, `S3` bucket `prod-backups`, Linux file `/etc/shadow`, Kafka topic |
+| **Action (Operation)** | The specific read, write, administrative, or domain verb requested | `SELECT`, `s3:GetObject`, `invoices:refund`, `DELETE /v1/orders/42` |
+| **Policy & Context** | Declarative rules evaluating Subject, Action, Resource, and Context (IP, MFA, time, device posture) | AWS IAM JSON policy, Open Policy Agent (`Rego`), Google Zanzibar relation tuple |
+
+### 0.3. The 4 Pillars of IAM & Runtime Control Plane
+
+A complete IAM architecture spans **four interdependent pillars** paired with a **runtime enforcement pipeline** separating **Identity Providers (`IdP`)**, **Policy Decision Points (`PDP`)**, and **Policy Enforcement Points (`PEP`)**:
+
+1. **Pillar 1 — Identity Governance & Administration (IGA / Lifecycle)**: Governs the **Joiner → Mover → Leaver** lifecycle—account creation, directory synchronization (`LDAP`, `SCIM 2.0`), role adjustments when employees change teams, and **instantaneous deprovisioning** so departed users or decommissioned services never leave behind orphaned "ghost" credentials.
+2. **Pillar 2 — Authentication (AuthN)**: Establishes cryptographic proof of identity across humans and machines (`Argon2id` passwords, MFA, `WebAuthn` Passkeys, `Kerberos`, `mTLS`) and mints bounded sessions or tokens.
+3. **Pillar 3 — Authorization (AuthZ)**: Evaluates coarse-grained roles and fine-grained object permissions (`ACLs`, `RBAC`, `ABAC`, `ReBAC / Zanzibar`) before any business logic or database mutation executes.
+4. **Pillar 4 — Auditing, Accountability & Access Reviews**: Emits structured, tamper-evident audit trails (`actor`, `token_jti`, `action`, `resource`, `decision`, `timestamp`) and supports periodic access recertification and anomaly alerts.
+
+![0.3. The 4 Pillars of IAM & Runtime Control Plane Architecture Diagram](images/00-iam-four-pillars-and-control-plane.svg)
+
+---
+
+### 0.4. Workforce IAM vs. Customer IAM (CIAM) vs. Workload IAM
+
+In modern system design, IAM is not a single monolithic product—it divides into **three specialized architectural domains** with vastly different scale, latency, and UX requirements:
+
+| Dimension | Workforce / Enterprise IAM | Customer IAM (CIAM) | Workload / Machine IAM |
+| :--- | :--- | :--- | :--- |
+| **Who Are the Principals?** | Internal employees, contractors, admins (`100` to `500,000` users) | External consumers & B2B SaaS tenants (`10,000` to `1,000,000,000+` users) | Microservices, containers, CI/CD jobs, daemons, AI agents |
+| **Primary Goal** | Zero-trust corporate access, instant HR offboarding, compliance | Frictionless signup/login, extreme read QPS (`p99 < 10ms`), tenant isolation | **Zero static secrets**, automated short-lived cert/token rotation |
+| **Core Protocols & Tools** | `SAML 2.0`, `OIDC`, `SCIM 2.0`, `Kerberos` (Okta, Microsoft Entra ID) | `OAuth 2.1 + PKCE`, `Passkeys`, `JWT` / Session Redis (Auth0, Cognito, Custom) | `mTLS`, `SPIFFE / SPIRE` X.509 SVIDs, Cloud Workload Identity, HashiCorp Vault |
+| **Authorization Focus** | Job-function `RBAC` + contextual `ABAC` + Privileged Access (`PAM`) | Fine-grained `ReBAC` (Zanzibar) + Multi-Tenant `RLS` (preventing BOLA/IDOR) | Service-to-service mesh allowlists (Envoy / Istio / OPA) & least-privilege IAM roles |
 
 ## 1. Part 1: Core Security Principles, Zero-Trust & STRIDE Threat Modeling
 
