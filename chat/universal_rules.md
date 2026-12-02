@@ -201,7 +201,7 @@ These rules are permanent operational constraints. The agent must enforce them p
      python engine/scripts/prepare_doc_for_sync.py <path/to/file.md>
      ```
      This script programmatically enforces all layout, rendering, and typography invariants in a single automated pass.
-  2. **Image Asset Generation & Constrained Dimensions**: Every diagram is compiled and rendered to a 2x device-scale PNG stored in the topic's localized `images/` directory (e.g. `output/query_<topic>/images/<diagram-slug>.png`). Diagrams are rendered with width constrained (~850px) and vertical layout (`flowchart TD`) to prevent microscopic ribbon downscaling in portrait documents.
+  2. **Image Asset Generation & Ultra 4K HD Vector Dimensions**: Every diagram is compiled into a **pure lossless Vector `.svg`** (`images/<diagram-slug>.svg`, with `htmlLabels: false` pure SVG `<text>` paths and `3840px` Ultra 4K HD viewport width) paired with an **Ultra 4K HD (`>= 3840px` width) `.png`** companion (`images/<diagram-slug>.png`) for raster-only sync targets like Google Docs. Diagrams use vertical layout (`flowchart TD`) to prevent microscopic ribbon downscaling in portrait documents.
   3. **Hyphenated File Naming Invariant**: Diagram image filenames **MUST strictly use hyphens (`-`), NEVER underscores (`_`)** (e.g., `01-overview-taxonomy.png`, `02-mvc-pattern.png`). Underscores in markdown image URLs cause markdown parsers (such as Goldmark and CommonMark) to misinterpret pairs of underscores as emphasis/italics (`\_`), breaking image path resolution during document ingestion.
   4. **Image Isolation & Dedicated Divider**: Every standalone image must exist on its own dedicated paragraph followed by a horizontal divider (`\n\n---\n\n`), preventing inline image-text paragraph concatenation and preventing text/headings from wrapping awkwardly beside images.
   5. **Removal of Pre-Heading Dividers**: Bare horizontal rules (`---`) directly preceding ATX headings (`#`) must be removed, preventing Goldmark/Drive API from interpreting them as Setext heading underlines that produce empty headings (`HEADING_2 ""` / `HEADING_3 ""`).
@@ -210,6 +210,13 @@ These rules are permanent operational constraints. The agent must enforce them p
 - **Enforcement**:
   - The rendering auditor (`engine/scripts/audit_rendering.py`) and agent verification checks strictly enforce that query manuals and study guides embed rendered graphical image assets that resolve on disk, without ASCII art, unquoted special characters, or missing divider rules.
   - Whenever synchronizing to Google Docs, running `python engine/scripts/prepare_doc_for_sync.py <file>` is mandatory.
+
+### Rule 20: Mandatory Vector (`.svg`) & Ultra 4K HD (`>= 3840px`) Visual Asset Standard
+- **Directive**: **ALL images and diagrams generated or embedded across the entire repository MUST be in pure lossless Vector format (`.svg`) at Ultra 4K HD (`>= 3840px` width / 4K UHD) resolution.** Low-resolution (`1x`/`2x`) raster-only diagrams are strictly prohibited.
+- **Mandatory Specifications & Invariants**:
+  1. **Pure Standalone Vector First (`.svg`)**: Every diagram embedded in repository Markdown manuals (`images/<slug>.svg`) must be a standalone XML Vector Graphic using pure SVG primitives (`<rect>`, `<path>`, `<polygon>`, `<text>`, `<tspan>`) with **zero `<foreignObject>` HTML tags** (`htmlLabels: false`), guaranteeing infinite mathematical sharpness at any zoom level across IDEs, GitHub, GitBook, and vector editors.
+  2. **Ultra 4K HD Resolution (`>= 3840px` Width)**: Vector viewports must scale cleanly to `width="3840"` (4K UHD), and whenever a target platform requires a raster image (such as Google Docs API, which rejects `.svg` inline uploads), the companion `.png` must be rendered directly from the vector SVG at **Ultra 4K HD resolution (`>= 3840px` horizontal pixel width)** with crisp vector anti-aliasing and a clean opaque white canvas.
+  3. **Zero Compression Blur**: Lossy low-bitrate JPEG compression or sub-4K upscaling is strictly forbidden; all technical schematics must preserve razor-sharp typography and vector edge fidelity.
 
 ---
 

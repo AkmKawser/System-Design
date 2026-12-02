@@ -80,7 +80,7 @@ Legacy enterprise networks relied on the **"Castle-and-Moat"** model: any traffi
 
 **Zero-Trust Architecture (NIST SP 800-207)** eliminates implicit network trust: **location on a private subnet grants zero privilege**. Every single request—external or internal—must be mutually authenticated, encrypted in transit, and explicitly authorized.
 
-![1.4. Perimeter Security vs. Zero-Trust Architecture Architecture Diagram](images/01-14-perimeter-security-vs-zero-trust-arch.png)
+![1.4. Perimeter Security vs. Zero-Trust Architecture Architecture Diagram](images/01-14-perimeter-security-vs-zero-trust-arch.svg)
 
 ---
 
@@ -101,7 +101,7 @@ Before designing any system component, engineers apply Microsoft's **STRIDE** ta
 
 ### 2.1. Identification vs. Authentication vs. Authorization
 
-![2.1. Identification vs. Authentication vs. Authorization Architecture Diagram](images/02-21-identification-vs-authentication-vs-a.png)
+![2.1. Identification vs. Authentication vs. Authorization Architecture Diagram](images/02-21-identification-vs-authentication-vs-a.svg)
 
 ---
 
@@ -140,7 +140,7 @@ $argon2id$v=19$m=65536,t=3,p=4$c29tZXJhbmRvbXNhbHQ$RdescudvJCsgt3ub+b+dWRWJTmaaJ
 | **TOTP (RFC 6238)** | Authenticator app computes `HMAC-SHA1(shared_secret, floor(unix_time / 30))` | **No** (Attacker on fake domain `paypa1.com` can relay the 6-digit code in real time) | Offline-capable, standard baseline MFA |
 | **Passkeys / WebAuthn (FIDO2)** | Device Secure Enclave generates an `Ed25519`/`ES256` keypair bound strictly to the exact browser origin (`rpId: paypal.com`) | **Yes (100% Immune)** — Browser refuses to sign challenges for lookalike domains | Gold standard passwordless + MFA in one tap |
 
-![2.4. Multi-Factor Authentication (MFA): TOTP vs. Passkeys (WebAuthn / FIDO2) Architecture Diagram](images/03-24-multi-factor-authentication-mfa-totp-.png)
+![2.4. Multi-Factor Authentication (MFA): TOTP vs. Passkeys (WebAuthn / FIDO2) Architecture Diagram](images/03-24-multi-factor-authentication-mfa-totp-.svg)
 
 ---
 
@@ -153,7 +153,7 @@ $argon2id$v=19$m=65536,t=3,p=4$c29tZXJhbmRvbXNhbHQ$RdescudvJCsgt3ub+b+dWRWJTmaaJ
 3. **Kerberos (Enterprise LAN / Active Directory)**:
    Designed at MIT for mutual authentication across untrusted networks using symmetric-key cryptography and short-lived encrypted **Tickets**:
 
-![2.5. Non-Web & Infrastructure Authentication (OS, SSH, Kerberos, DB, mTLS) Architecture Diagram](images/04-25-non-web-infrastructure-authentication.png)
+![2.5. Non-Web & Infrastructure Authentication (OS, SSH, Kerberos, DB, mTLS) Architecture Diagram](images/04-25-non-web-infrastructure-authentication.svg)
 
 ---
 
@@ -183,7 +183,7 @@ Set-Cookie: __Host-sid=9f8a7b6c5d4e3f2a1b0c9d8e7f6a5b4c; Secure; HttpOnly; SameS
 
 Instead of storing session state on the server, a **JSON Web Token (JWT)** serializes identity claims into a JSON object, cryptographically signs it (`JWS`), and hands it to the client (`Authorization: Bearer <token>`). Downstream services verify the signature mathematically in CPU without querying a central session database.
 
-![3.2. Stateless Bearer Tokens: JSON Web Tokens (JWT, RFC 7519) Deep Dive Architecture Diagram](images/05-32-stateless-bearer-tokens-json-web-toke.png)
+![3.2. Stateless Bearer Tokens: JSON Web Tokens (JWT, RFC 7519) Deep Dive Architecture Diagram](images/05-32-stateless-bearer-tokens-json-web-toke.svg)
 
 ---
 
@@ -222,7 +222,7 @@ Because stateless JWTs remain valid until `exp`, production systems split lifeti
 | **HMAC Signing (AWS SigV4)** | `HMAC-SHA256(secret, method + URI + timestamp + bodyHash)` | N/A (Signs request itself) | **Yes** (Deactivate Access Key) | Cloud infrastructure APIs & Webhook verification |
 | **Macaroons / Biscuits** | Chained HMACs (Macaroons) or Public-Key Datalog (**Biscuits**) | No | Short TTL + Caveats | **Offline Attenuation**: Delegating narrower sub-tokens without calling IdP |
 
-![3.3. Modern Alternatives to JWT (PASETO, Phantom Tokens, API Keys, HMAC, Biscuits) Architecture Diagram](images/06-33-modern-alternatives-to-jwt-paseto-pha.png)
+![3.3. Modern Alternatives to JWT (PASETO, Phantom Tokens, API Keys, HMAC, Biscuits) Architecture Diagram](images/06-33-modern-alternatives-to-jwt-paseto-pha.svg)
 
 ---
 
@@ -246,7 +246,7 @@ Modern **OAuth 2.1** consolidates best practices and **deprecates** the legacy *
    - User authenticates on the IdP domain; IdP redirects back with a one-time `code`.
    - Client exchanges `code` + raw `code_verifier` at `POST /oauth/token`. Even if an attacker intercepted `code`, they cannot redeem it without `code_verifier`.
 
-![4.2. OAuth 2.0 / OAuth 2.1 Grant Flows & PKCE Architecture Diagram](images/07-42-oauth-20-oauth-21-grant-flows-pkce.png)
+![4.2. OAuth 2.0 / OAuth 2.1 Grant Flows & PKCE Architecture Diagram](images/07-42-oauth-20-oauth-21-grant-flows-pkce.svg)
 
 ---
 
@@ -327,7 +327,7 @@ Concrete Google Docs / Collaborative Folder Sharing Example:
 
 When Sara opens `doc:api_roadmap`, the ReBAC engine traverses the graph (`doc:api_roadmap -> parent folder:eng_specs -> viewer org:acme#member -> user:sara`) and proves authorization in milliseconds!
 
-![5.5. Relationship-Based Access Control (ReBAC & Google Zanzibar) Architecture Diagram](images/08-55-relationship-based-access-control-reb.png)
+![5.5. Relationship-Based Access Control (ReBAC & Google Zanzibar) Architecture Diagram](images/08-55-relationship-based-access-control-reb.svg)
 
 ---
 
@@ -488,13 +488,13 @@ public final class ZeroTrustPolicyEvaluator implements PolicyEvaluator {
 
 #### Layer 2: Formal UML Class & Architecture Diagram
 
-![Layer 1: Concrete Java 21 OOP Implementation Architecture Diagram](images/09-layer-1-concrete-java-21-oop-implementat.png)
+![Layer 1: Concrete Java 21 OOP Implementation Architecture Diagram](images/09-layer-1-concrete-java-21-oop-implementat.svg)
 
 ---
 
 #### Layer 3: Runtime JVM Stack & Heap Memory Execution State
 
-![Layer 3: Runtime JVM Stack & Heap Memory Execution State Architecture Diagram](images/10-layer-3-runtime-jvm-stack-heap-memory-ex.png)
+![Layer 3: Runtime JVM Stack & Heap Memory Execution State Architecture Diagram](images/10-layer-3-runtime-jvm-stack-heap-memory-ex.svg)
 
 ---
 
@@ -521,7 +521,7 @@ Cloud Key Management Services (AWS KMS, GCP Cloud KMS, HashiCorp Vault Transit) 
 
 To encrypt gigabytes of database records, S3 files, or PII columns—and to enable instantaneous cryptographic key rotation—systems use **Envelope Encryption**:
 
-![6.2. Envelope Encryption with KMS / HSM Architecture Diagram](images/11-62-envelope-encryption-with-kms-hsm.png)
+![6.2. Envelope Encryption with KMS / HSM Architecture Diagram](images/11-62-envelope-encryption-with-kms-hsm.svg)
 
 ---
 
@@ -541,7 +541,7 @@ The **"Secret Zero" Problem**: *To fetch secrets from Vault or talk to another m
 2. **Workload Attestation**: A local **SPIRE Agent** running on each host inspects the OS kernel/cgroup/container hash of the calling process over a local Unix Domain Socket—verifying *what binary/pod is actually running* without any pre-shared secret.
 3. **Short-Lived X.509 SVID**: SPIRE issues an automatically rotated (e.g., every 1 hour) X.509 certificate (**SVID**) directly into process memory. Sidecars (Envoy / Istio) or application libraries use these SVIDs for **zero-config, secretless Mutual TLS (`mTLS`)** across the entire fleet.
 
-![6.4. Zero-Trust Workload Identity (SPIFFE / SPIRE) Architecture Diagram](images/12-64-zero-trust-workload-identity-spiffe-s.png)
+![6.4. Zero-Trust Workload Identity (SPIFFE / SPIRE) Architecture Diagram](images/12-64-zero-trust-workload-identity-spiffe-s.svg)
 
 ---
 
