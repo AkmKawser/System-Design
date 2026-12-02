@@ -70,11 +70,8 @@ tags:
    - [5.7. Large File Upload &amp; Blob Streaming Architecture](#57-large-file-upload--blob-streaming-architecture)
    - [5.8. Batching, Bulk Operations &amp; Transactional APIs](#58-batching-bulk-operations--transactional-apis)
    - [5.9. Webhooks &amp; Reverse APIs (Outbound Event Callbacks)](#59-webhooks--reverse-apis-outbound-event-callbacks)
-6. [Part 6: Low-Level Implementation (LLD) &amp; Operating System Execution](#6-part-6-low-level-implementation-lld--operating-system-execution)
-   - [6.1. Tier 1: Concrete Java 21 Backend OOP Implementation](#61-tier-1-concrete-java-21-backend-oop-implementation)
-   - [6.2. Tier 2: Formal UML Modeling](#62-tier-2-formal-uml-modeling)
-   - [6.3. Tier 3: Runtime Heap &amp; State Architecture](#63-tier-3-runtime-heap--state-architecture)
-   - [6.4. Backend OS Kernel &amp; Socket Execution Patterns (Hussein Nasser Model)](#64-backend-os-kernel--socket-execution-patterns-hussein-nasser-model)
+6. [Part 6: Backend Operating System &amp; Socket Execution](#6-part-6-backend-operating-system--socket-execution)
+   - [6.1. Backend OS Kernel &amp; Socket Execution Patterns (Hussein Nasser Model)](#61-backend-os-kernel--socket-execution-patterns-hussein-nasser-model)
 7. [Part 7: High-Level Design (HLD) &amp; Edge Infrastructure](#7-part-7-high-level-design-hld--edge-infrastructure)
    - [7.1. The API Gateway Topology](#71-the-api-gateway-topology)
    - [7.2. Distributed Rate Limiting Algorithms Compared](#72-distributed-rate-limiting-algorithms-compared)
@@ -1151,120 +1148,9 @@ A Webhook is an **inversion of the API request model**: instead of the client co
 2. **Replay Attack Defense**: Include an `X-Timestamp` header. The receiver must reject requests older than 5 minutes to prevent replay attacks.
 3. **Strict Timeout Enforcements**: Dispatch workers must set a strict connection and read timeout (e.g. 5 seconds) to prevent slow external client servers from exhausting worker thread pools.
 
-## 6. Part 6: Low-Level Implementation (LLD) & Operating System Execution
+## 6. Part 6: Backend Operating System & Socket Execution
 
-### 6.1. Tier 1: Concrete Java 21 Backend OOP Implementation
-
-The following implementation showcases a production-ready, thread-safe idempotent API Controller and Filter in Java 21:
-
-```java
-package com.enterprise.api.controller;
-
-import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.TimeUnit;
-
-// 1. Immutable Data Transfer Objects (DTOs)
-public record CreatePaymentRequest(
-    UUID accountId,
-    long amountInCents,
-    String currency,
-    String idempotencyKey
-) {}
-
-public record PaymentResponse(
-    UUID paymentId,
-    UUID accountId,
-    long amountInCents,
-    String status,
-    String idempotencyKey
-) {}
-
-// 2. In-Memory Thread-Safe Distributed Idempotency Cache Simulator
-public class IdempotencyStore {
-    private final ConcurrentHashMap<String, PaymentResponse> cache = new ConcurrentHashMap<>();
-
-    public PaymentResponse get(String key) {
-        return cache.get(key);
-    }
-
-    public boolean putIfAbsent(String key, PaymentResponse response) {
-        return cache.putIfAbsent(key, response) == null;
-    }
-}
-
-// 3. Domain Service
-public class PaymentService {
-    public PaymentResponse process(CreatePaymentRequest request) {
-        // Core business logic: ledger debit, fraud check, payment gateway dispatch
-        UUID generatedPaymentId = UUID.randomUUID();
-        return new PaymentResponse(
-            generatedPaymentId,
-            request.accountId(),
-            request.amountInCents(),
-            "SETTLED",
-            request.idempotencyKey()
-        );
-    }
-}
-
-// 4. API Controller enforcing layer boundaries & idempotency
-public class PaymentApiController {
-    private final PaymentService paymentService;
-    private final IdempotencyStore idempotencyStore;
-
-    public PaymentApiController(PaymentService paymentService, IdempotencyStore idempotencyStore) {
-        this.paymentService = paymentService;
-        this.idempotencyStore = idempotencyStore;
-    }
-
-    public PaymentResponse handleCreatePayment(CreatePaymentRequest request) {
-        String key = request.idempotencyKey();
-        if (key != null && !key.isBlank()) {
-            PaymentResponse existing = idempotencyStore.get(key);
-            if (existing != null) {
-                // Return cached response without re-processing (Pure Idempotency)
-                return existing;
-            }
-        }
-
-        PaymentResponse newlySettled = paymentService.process(request);
-        if (key != null && !key.isBlank()) {
-            idempotencyStore.putIfAbsent(key, newlySettled);
-        }
-        return newlySettled;
-    }
-}
-```
-
-### 6.2. Tier 2: Formal UML Modeling
-
-![6.2. Tier 2: Formal UML Modeling Architecture Diagram](images/45-62-tier-2-formal-uml-modeling.png)
-
----
-
-### 6.3. Tier 3: Runtime Heap & State Architecture
-
-```
-JVM Heap Execution Snapshot:
-================================================================================
-Thread: [http-nio-8080-exec-4]
-Stack Frame: PaymentApiController.handleCreatePayment()
-  ├── Local Ref 'request' ──────────────> [CreatePaymentRequest Object @0x7f88]
-  │                                        ├── accountId: 442b1029-...
-  │                                        ├── amountInCents: 50000
-  │                                        └── idempotencyKey: "idem_tx_9981"
-  │
-IdempotencyStore Memory Graph:
-  └── ConcurrentHashMap [Table size: 64]
-       └── Node (hash: 0x9a4b) ─────────> Key: "idem_tx_9981"
-                                         Value: [PaymentResponse Object @0x82b1]
-                                                 ├── paymentId: 77a0-99b1-...
-                                                 └── status: "SETTLED"
-================================================================================
-```
-
-### 6.4. Backend OS Kernel & Socket Execution Patterns (Hussein Nasser Model)
+### 6.1. Backend OS Kernel & Socket Execution Patterns (Hussein Nasser Model)
 
 > **Source**: Hussein Nasser, *Fundamentals of Backend Engineering*, Section 5 ("Backend Execution Patterns").
 

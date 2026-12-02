@@ -45,7 +45,7 @@ flowchart LR
     B -->|"yes"| C["HITL: present options, get your confirmation (Rule 4)"]
     B -->|"no"| D
     C --> D["3. Use templates to build the design"]
-    D --> E["4. 3-tier mapping: Java code, UML diagram, runtime state (Rule 9)"]
+    D --> E["4. Domain synthesis (3-tier Java/UML/JVM mapping for 1.LLD only - Rule 9)"]
     E --> F["5. Attribute sources (Rule 7)"]
     F --> G["6. Run audit_rendering.py (Rule 2)"]
     G --> H["7. Log session in chatLog.md (Rule 1)"]

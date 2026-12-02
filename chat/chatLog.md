@@ -2914,3 +2914,19 @@ This file records the chronological session log of all user requests, architectu
   - Verified zero rendering errors via `engine/scripts/audit_rendering.py` and pushed to `origin/main` per Universal Rules 1–3.
 - **Agent Response**:
   - Confirmed Rule 19.9 in `chat/universal_rules.md` and confirmed middle (`CENTER`) alignment applied across all tables, charts, and figure captions in Google Doc tab `t.gxuw2zdfib3o` (with a quick note on Google Docs REST API's table-level `TableStyle` behavior).
+
+
+---
+
+## 📅 Session 131: Scoping Rule 9 (3-Tier LLD Mapping) Exclusively to `1.LLD` Topics
+
+- **Timestamp**: 2026-12-02
+- **User Instruction**:
+  > *"remove Mandatory 3-Tier LLD Mapping for aall the topics. It should only be applied to LLD topics. not how HLD topics or fundamental topics."*
+- **Agentic Log**:
+  - Updated **Rule 9** in [`chat/universal_rules.md`](universal_rules.md), [`README.md`](../README.md), and [`architecture/architecture.md`](../architecture/architecture.md) so the 3-Tier LLD Mapping (`Java OOP Code -> UML Diagram -> JVM Heap/Stack State`) applies **exclusively to `1.LLD/` topics** and is never applied to `0.FUNDAMENTALS/` or `2.HLD/` topics.
+  - Removed the 3-Tier Modeling item from [`topics/0.FUNDAMENTALS/API Architecture and Design/template/template.md`](../topics/0.FUNDAMENTALS/API%20Architecture%20and%20Design/template/template.md) and removed Sections `6.1`–`6.3` (Tier 1 Java 21 / Tier 2 UML / Tier 3 JVM Heap) from [`API_Architecture_and_Design.md`](../topics/0.FUNDAMENTALS/API%20Architecture%20and%20Design/output/Note_version-1_API_Architecture_and_Design/API_Architecture_and_Design.md).
+  - Removed Section `5.9. Mandatory 3-Tier LLD Mapping (Java 21 -> UML -> JVM Heap State)` from both [`Security_and_IAM.md`](../topics/0.FUNDAMENTALS/Security%20and%20IAM/output/Note_version-1_Security_and_IAM/Security_and_IAM.md) and live Google Doc `1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY` (`t.gxuw2zdfib3o`, range `42427..45824`).
+  - Verified zero rendering errors across all modified files via `engine/scripts/audit_rendering.py` and pushed to `origin/main` per Universal Rules 1–3.
+- **Agent Response**:
+  - Confirmed Rule 9 is now strictly scoped to `1.LLD/` topics and confirmed removal of all 3-Tier LLD Mapping sections from `0.FUNDAMENTALS/` manuals, templates, and the live Google Doc.
