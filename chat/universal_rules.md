@@ -207,6 +207,7 @@ These rules are permanent operational constraints. The agent must enforce them p
   5. **Removal of Pre-Heading Dividers**: Bare horizontal rules (`---`) directly preceding ATX headings (`#`) must be removed, preventing Goldmark/Drive API from interpreting them as Setext heading underlines that produce empty headings (`HEADING_2 ""` / `HEADING_3 ""`).
   6. **Strict LF Line Endings**: Documents must use UNIX-style line endings (`\n`), eliminating carriage returns (`\r\n`) to prevent Google Drive UTF-16 character offset drift during batch text mutations.
   7. **Zero Raw Diagram Code in Google Docs**: Google Docs receives native visual PNG images on dedicated blocks, ensuring reader-facing documents display publication-grade architectural schematics with zero unrendered code blocks.
+  8. **No Playwright Document Checking**: Do **NOT** launch Playwright browser sessions or take screenshots to inspect/verify Google Docs or exported documents. Rely strictly on `gdocs` CLI structural/API checks (`gdocs readonly structure`) without opening browser windows.
 - **Enforcement**:
   - The rendering auditor (`engine/scripts/audit_rendering.py`) and agent verification checks strictly enforce that query manuals and study guides embed rendered graphical image assets that resolve on disk, without ASCII art, unquoted special characters, or missing divider rules.
   - Whenever synchronizing to Google Docs, running `python engine/scripts/prepare_doc_for_sync.py <file>` is mandatory.

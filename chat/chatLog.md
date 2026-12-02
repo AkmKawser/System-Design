@@ -2865,3 +2865,17 @@ This file records the chronological session log of all user requests, architectu
   - Verified zero rendering errors across all 221 markdown files via `engine/scripts/audit_rendering.py` and pushed to `origin/main` per Universal Rules 1–3.
 - **Agent Response**:
   - Confirmed addition of `0. Foundations: What Is Identity and Access Management (IAM)?` (with pure Vector `.svg` + `3840×1317 px` Ultra 4K HD diagram and styled tables) at the top of both `Security_and_IAM.md` and Google Doc tab `t.gxuw2zdfib3o`.
+
+
+---
+
+## 📅 Session 128: Disabling Playwright Document Checking Workflow
+
+- **Timestamp**: 2026-12-02
+- **User Instruction**:
+  > *"remove the playwright document checking system. No need  for that."*
+- **Agentic Log**:
+  - Updated **Rule 19** (Item 8) in [`chat/universal_rules.md`](universal_rules.md) to permanently disable Playwright browser-based document checking/screenshotting for Google Docs and exported documents, relying strictly on `gdocs` CLI (`gdocs readonly structure`) checks instead.
+  - Verified zero `.playwright-mcp` artifacts exist in the workspace, ran `engine/scripts/audit_rendering.py`, and pushed to `origin/main` per Universal Rules 1–3.
+- **Agent Response**:
+  - Confirmed removal of the Playwright document-checking step and recorded the permanent rule in `chat/universal_rules.md`.
