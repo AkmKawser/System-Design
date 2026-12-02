@@ -53,21 +53,49 @@
 
 ### 0.1. Core Definition & Mental Model
 
-**Identity and Access Management (IAM)** is the foundational security framework, policy architecture, and operational lifecycle that guarantees **the right principals (humans, services, and devices) have the right level of access to the right resources, at the right time, for the right reasons—and nothing more**.
+#### Why Does IAM Exist? (What Breaks Without It)
+Imagine building a small online banking or SaaS application on Day 1. With one server and three developers, security looks simple: you create a `users` table with an email and password, add an `is_admin` boolean column, and sprinkle `if (user.isAdmin)` checks inside your controller code.
 
-At runtime, every IAM system in software engineering reduces to evaluating one deterministic four-part security question:
+Now fast-forward two years. Your company has **40 microservices**, **600 employees** (engineers, support agents, finance auditors, contractors), **5 million customers** across enterprise tenants, and **hundreds of automated background workers** moving money and syncing files. Without a dedicated **Identity and Access Management (IAM)** architecture, four catastrophic failures inevitably occur:
+1. **Scattered, Contradictory Permission Bugs**: Every microservice author writes custom `if/else` permission logic in Java, Go, or Python. One developer forgets to check `tenant_id` on a single endpoint, and Customer A can suddenly download Customer B's private invoices.
+2. **Orphaned "Ghost" Accounts**: When an employee or contractor leaves the company, HR disables their email—but nobody remembers they still had an active account in the internal admin dashboard, an SSH key on a staging server, and a 30-day session token on their laptop.
+3. **Privilege Creep**: When an engineer transfers from the *Payments Team* to the *Marketing Team*, someone grants them Marketing access, but nobody revokes their old Payments production database access. After three team changes, employees accumulate superuser access across the entire company.
+4. **Hardcoded Static Secrets**: Microservices talk to databases and third-party APIs using permanent passwords and API keys pasted into `.env` files or CI/CD variables—meaning a single leaked repository compromises production indefinitely.
+
+#### The Core Definition of IAM
+**Identity and Access Management (IAM)** is the architectural discipline, security control plane, and automated lifecycle system designed to prevent all four failures. Its purpose is simple to state and rigorous to engineer: **guarantee that the right principals (humans, services, and devices) gain the right level of access to the right resources, for the right duration, under verified conditions—and that every access decision is provable and revocable**.
+
+Under the hood, no matter how complex a cloud platform or enterprise system becomes, **every runtime IAM check reduces to answering one four-part question**:
 
 ```text
 Can [Principal / WHO] perform [Action / WHAT] on [Resource / WHICH OBJECT] under [Context / CONDITIONS]? -> ALLOW or DENY
 ```
 
-**Intuitive Real-World Analogy (Hospital Smart-Badge System)**:
-1. **Identity Lifecycle (Provisioning)**: When Dr. Sara joins Cardiology, HR registers her profile and issues a cryptographic smart badge; the instant her contract ends, deprovisioning revokes her badge across every building door simultaneously.
-2. **Authentication (AuthN — Proving Identity)**: At the entrance turnstile, Dr. Sara taps her badge and scans her fingerprint to prove she is genuinely Dr. Sara.
-3. **Authorization (AuthZ — Enforcing Permissions)**: Her verified badge unlocks the Cardiology Ward and Patient Records terminal, while denying entry to the Pharmacy Narcotics Vault.
-4. **Audit & Governance**: Every door swipe (allowed or denied) is written to an immutable security log for compliance and anomaly detection.
+- **WHO (`Principal`)**: *Who is knocking on the door?* (e.g., Customer `usr_42`, Support Agent `sara@acme.com`, or background container `ledger-worker`).
+- **WHAT (`Action`)**: *What exact operation are they trying to run?* Viewing a balance (`read`) is vastly less dangerous than wiring funds (`transfer`) or deleting an account (`delete`).
+- **WHICH OBJECT (`Resource`)**: *Which specific piece of data are they touching?* Having permission to "read bank statements" in general does **not** mean `usr_42` can read `statement:9981` belonging to `usr_99`.
+- **UNDER WHAT CONDITIONS (`Context`)**: *Does the surrounding environment look safe right now?* Did the caller verify Multi-Factor Authentication (`MFA`) in the last 5 minutes? Are they connecting from a managed corporate laptop or an anonymous proxy at 3:00 AM?
+
+If **any** part of that chain fails—or if no explicit policy grants permission—a properly engineered IAM system **fails closed** and returns **`DENY`**.
+
+#### Intuitive Real-World Analogy: A Modern Hospital Smart-Badge System
+Think of IAM like the electronic security system of a major hospital:
+1. **Identity Lifecycle (Provisioning & Offboarding)**: On Dr. Sara's first day in Cardiology, HR verifies her medical license, creates one master digital profile, and prints a cryptographic smart badge. Two years later, the exact second her contract ends, HR clicks *"Offboard"*—and every door, elevator, and medical terminal across all 12 hospital buildings rejects her badge instantaneously.
+2. **Authentication (`AuthN` — Proving Who You Are)**: Carrying a plastic badge with "Dr. Sara" printed on it is not enough—someone could have stolen it in the parking lot. At the ward turnstile, Dr. Sara taps the cryptographic chip **and** scans her fingerprint, proving she is genuinely Dr. Sara.
+3. **Authorization (`AuthZ` — Enforcing What You May Touch)**: Being a real doctor at the hospital still does not let Dr. Sara open *every* room. The central access controller checks her department and shift schedule: it unlocks the **Cardiology Ward** (`ALLOW`), lets her view **only her assigned patients' charts** (`ALLOW`), and keeps the **Pharmacy Narcotics Vault** locked (`DENY`).
+4. **Audit & Governance**: Every badge tap—whether a door opened or buzzed red—is recorded in an append-only security ledger so auditors can trace every access and spot unusual behavior (such as someone tapping 20 locked doors at 2:00 AM).
 
 ### 0.2. Core Building Blocks of IAM
+
+Before diving into protocols like OAuth 2.0, JWT, or Passkeys, you need clear intuition for the **five fundamental nouns** used in every IAM system:
+
+- **1. Principal (Subject / Actor) — Not Just Humans!**: Beginners often equate "Identity" with a human typing a username. In modern cloud systems, **non-human principals** (microservices, Kubernetes pods, GitHub Actions runners, cron jobs, IoT sensors, and AI agents) outnumber human users by `20:1` or more. IAM treats every caller—human or machine—as a **Principal** that must hold its own distinct, auditable identity.
+- **2. Identifier vs. Credential — Claiming vs. Proving**: This is one of the most important distinctions in security engineering:
+  - An **Identifier** (`sara@acme.com`, username `usr_42`, or workload URI `spiffe://prod/payments`) is **publicly shareable**. Typing `ceo@company.com` into a login box merely *claims* an identity—anyone on the internet can type it.
+  - A **Credential** (a password verified against an `Argon2id` hash, a hardware `Ed25519` Passkey signature, a signed `JWT`, or a client `X.509` private key) is **secret or mathematically unforgeable proof** that the caller truly owns that identifier.
+- **3. Resource (Object)**: The specific target being protected—whether coarse (an entire `S3` bucket or microservice) or fine-grained (a single `PostgreSQL` row `order:991` or a single Google Doc).
+- **4. Action (Operation)**: The specific verb requested against that resource (`SELECT`, `s3:PutObject`, `invoices:refund`). Separating granular actions allows **Least Privilege**—for example, letting a billing webhook *create* invoices without ever allowing it to *delete* or *refund* them.
+- **5. Policy & Context**: Instead of hardcoding permissions inside application `if` statements, IAM expresses rules declaratively as **Policies** (*"Support Agents may refund invoices under 500 USD if MFA is verified"*). Evaluating those rules alongside live **Context** (IP reputation, device posture, time window) turns static permissions into adaptive defense.
 
 | IAM Primitive | Precise Engineering Meaning | Concrete System Examples |
 | :--- | :--- | :--- |
@@ -79,12 +107,31 @@ Can [Principal / WHO] perform [Action / WHAT] on [Resource / WHICH OBJECT] under
 
 ### 0.3. The 4 Pillars of IAM & Runtime Control Plane
 
-A complete IAM architecture spans **four interdependent pillars** paired with a **runtime enforcement pipeline** separating **Identity Providers (`IdP`)**, **Policy Decision Points (`PDP`)**, and **Policy Enforcement Points (`PEP`)**:
+A production-grade IAM system rests on **four pillars** that work together continuously:
 
-1. **Pillar 1 — Identity Governance & Administration (IGA / Lifecycle)**: Governs the **Joiner → Mover → Leaver** lifecycle—account creation, directory synchronization (`LDAP`, `SCIM 2.0`), role adjustments when employees change teams, and **instantaneous deprovisioning** so departed users or decommissioned services never leave behind orphaned "ghost" credentials.
-2. **Pillar 2 — Authentication (AuthN)**: Establishes cryptographic proof of identity across humans and machines (`Argon2id` passwords, MFA, `WebAuthn` Passkeys, `Kerberos`, `mTLS`) and mints bounded sessions or tokens.
-3. **Pillar 3 — Authorization (AuthZ)**: Evaluates coarse-grained roles and fine-grained object permissions (`ACLs`, `RBAC`, `ABAC`, `ReBAC / Zanzibar`) before any business logic or database mutation executes.
-4. **Pillar 4 — Auditing, Accountability & Access Reviews**: Emits structured, tamper-evident audit trails (`actor`, `token_jti`, `action`, `resource`, `decision`, `timestamp`) and supports periodic access recertification and anomaly alerts.
+1. **Pillar 1 — Identity Governance & Administration (`IGA` / Lifecycle)**:
+   Manages the **Joiner → Mover → Leaver** journey *before* a user ever logs in and *after* they leave:
+   - **Joiner**: When a new hire joins Engineering, automated directory provisioning (`SCIM 2.0` / `LDAP`) creates their accounts across GitHub, AWS, and Slack with baseline developer roles—no manual IT tickets required.
+   - **Mover**: When that engineer moves into Management, `IGA` revokes low-level production SSH keys and swaps in manager permissions so old privileges never pile up (**preventing Privilege Creep**).
+   - **Leaver**: When an employee resigns or a microservice is decommissioned, `IGA` triggers **instantaneous global deprovisioning**—revoking directory status, active refresh tokens, and group memberships within seconds.
+2. **Pillar 2 — Authentication (`AuthN`)**:
+   Answers *"Are you truly the Principal you claim to be?"* Once verified via strong factors (`Argon2id` passwords + `MFA`, phishing-resistant `WebAuthn` Passkeys, or machine `mTLS`), the authentication layer issues a **short-lived cryptographic token or session** so the caller does not have to re-send raw credentials on every click.
+3. **Pillar 3 — Authorization (`AuthZ`)**:
+   Answers *"Now that we know who you are, are you permitted to perform this exact action on this exact object right now?"* Even a 100% legitimately logged-in customer must be blocked (`403 Forbidden`) the moment they change `?order_id=101` to `?order_id=102` in the URL.
+4. **Pillar 4 — Auditing, Accountability & Access Reviews**:
+   Answers *"Can we prove who accessed what, when, and why—and are current permissions still justified?"* Every sensitive authentication and authorization event writes an immutable, tamper-evident log entry (`actor`, `token_jti`, `action`, `resource`, `decision`, `timestamp`), feeding SIEM anomaly alerts and quarterly access recertification reviews.
+
+#### Why Runtime Architecture Separates `IdP`, `PEP`, and `PDP`
+In clean system design, you **never** cram authentication, permission rules, and business SQL queries into one giant monolithic controller. Instead, the runtime data plane separates responsibilities across three distinct roles (shown on the right side of the diagram below):
+- **Identity Provider (`IdP` — The Passport Office)**: Dedicated service (e.g., Auth0, Okta, Keycloak, or your dedicated Auth Service) that handles login, MFA, and Passkeys, then signs short-lived tokens (`JWT` / `SVID`). Your downstream Order or Inventory services never touch user passwords!
+- **Policy Enforcement Point (`PEP` — The Gatekeeper)**: Sits directly in the path of incoming requests (an API Gateway, Envoy service-mesh proxy, backend middleware, or PostgreSQL Row-Level Security). The `PEP` **does not invent rules**—its job is to pause the request, ask the decision engine *"Allow or Deny?"*, and strictly enforce the verdict.
+- **Policy Decision Point (`PDP` — The Rule Brain)**: Dedicated policy engine (e.g., Open Policy Agent `OPA`, AWS `Cedar`, or a Google `Zanzibar` graph service) that evaluates centralized policies and returns a deterministic `ALLOW` or `DENY` decision to the `PEP`.
+
+#### Step-by-Step Walkthrough of Diagram `0.3` (Follow Arrows `1` → `6b`)
+1. **Step 1 & 2 (Authenticate Once)**: Sara logs into the **Identity Provider (`IdP`)** using her Passkey (`1`). The `IdP` verifies her cryptographic signature and hands back a short-lived, digitally signed `10-minute` token (`2`).
+2. **Step 3 (Call the Protected API)**: Sara clicks *"Refund Invoice #991"*. Her browser sends `POST /v1/invoices/991/refund` with that bearer token to the API Gateway / Service (**`PEP`**) (`3`).
+3. **Step 4 & 5 (Verify & Decide)**: The **`PEP`** verifies the token's cryptographic signature locally, extracts `sub = user:sara`, and asks the **`PDP`** (`4`): *"Can `user:sara` run `invoices:refund` on `invoice:991`?"* The `PDP` checks tenant ownership and role limits, returning **`ALLOW`** (`5`).
+4. **Step 6a & 6b (Execute & Audit)**: Only after receiving `ALLOW` does the `PEP` forward the request to the **Protected Resource** (`6a`) while asynchronously writing a tamper-evident record to the **Immutable Audit Sink** (`6b`), which feeds back into **Pillar 4** governance reviews.
 
 ![0.3. The 4 Pillars of IAM & Runtime Control Plane Architecture Diagram](images/00-iam-four-pillars-and-control-plane.svg)
 
@@ -92,7 +139,17 @@ A complete IAM architecture spans **four interdependent pillars** paired with a 
 
 ### 0.4. Workforce IAM vs. Customer IAM (CIAM) vs. Workload IAM
 
-In modern system design, IAM is not a single monolithic product—it divides into **three specialized architectural domains** with vastly different scale, latency, and UX requirements:
+A classic architectural mistake in system design interviews—and in real startups—is assuming "IAM is just one box" and trying to use the same tool for internal employees, public mobile-app users, and internal microservices. In reality, modern IAM splits into **three specialized domains** because their scale, latency budgets, and threat models are fundamentally different:
+
+1. **Workforce / Enterprise IAM (Protecting Your Employees)**:
+   - **The Problem**: Your company has `500` to `100,000` employees using 80 internal tools (AWS Console, GitHub, Jira, Grafana, Payroll). You care deeply about **central IT control**: when HR hires or fires someone in Workday, access across all 80 tools must update automatically (`SCIM 2.0`), and every employee must log in through one corporate Single Sign-On portal (`SAML 2.0` / `OIDC` via Okta or Microsoft Entra ID) with mandatory hardware MFA.
+   - **Why It Differs**: Login volume is modest (a few logins per employee per morning), so heavy enterprise governance and strict device-posture checks matter far more than microsecond signup friction.
+2. **Customer IAM (`CIAM` — Protecting Your External Users & Tenants)**:
+   - **The Problem**: Your consumer app or B2B SaaS serves `100,000` to `1,000,000,000+` external users. Unlike employees, customers **sign themselves up**, use social logins (*Sign in with Google/Apple*) or Passkeys, and generate **hundreds of thousands of API requests per second** during traffic spikes.
+   - **Why It Differs**: Even 100ms of login friction drops conversion rates, and AuthZ checks must run in **`< 10ms` at `p99`** while strictly isolating Tenant A's data from Tenant B's data (`ReBAC` + Row-Level Security) so one customer can never peek at another customer's records.
+3. **Workload / Machine IAM (Protecting Microservices, Containers & Jobs)**:
+   - **The Problem**: Inside your cloud cluster, `payments-service` needs to call `ledger-service` and read from `PostgreSQL`. A Kubernetes container **has no fingers to scan TouchID and cannot solve an SMS OTP**! Historically, developers gave services long-lived static API keys—which attackers loved stealing.
+   - **Why It Differs**: Modern Workload IAM achieves **Zero Static Secrets**: the infrastructure runtime (`SPIFFE / SPIRE`, AWS IAM Roles for Service Accounts, HashiCorp Vault) inspects the running container kernel/attestation and automatically injects **short-lived `1-hour` X.509 certificates (`mTLS`)** directly into memory, rotating them continuously with zero human involvement.
 
 | Dimension | Workforce / Enterprise IAM | Customer IAM (CIAM) | Workload / Machine IAM |
 | :--- | :--- | :--- | :--- |
@@ -158,6 +215,17 @@ Before designing any system component, engineers apply Microsoft's **STRIDE** ta
 
 ### 2.1. Identification vs. Authentication vs. Authorization
 
+New engineers frequently conflate these three terms—especially because HTTP mistakenly named status code `401 Unauthorized` when it actually means **Unauthenticated**! In reality, every secure system executes **three strictly ordered steps**:
+
+1. **Step 1 — Identification (*"Claiming Who You Are"*)**:
+   The caller presents a public label—such as typing `sara@acme.com`, passing `X-Api-Key-Id: key_88`, or presenting a certificate Subject URI. **Identification proves nothing on its own**; anyone can type your email address into a login screen.
+2. **Step 2 — Authentication (`AuthN` — *"Cryptographically Proving That Claim"*)**:
+   The system verifies that the caller actually possesses the secret or private key tied to that identifier (e.g., matching an `Argon2id` password hash, verifying a `WebAuthn` hardware signature, or validating an `mTLS` client handshake).
+   - **If Step 2 fails**: Return **`401 Unauthorized` (Unauthenticated)**—meaning *"I do not know who you are yet; please present valid credentials."*
+3. **Step 3 — Authorization (`AuthZ` — *"Checking What That Verified Identity May Do"*)**:
+   Only *after* Authentication succeeds does the system check whether **verified `user:sara`** has permission to perform the requested action on the requested object (e.g., `DELETE /v1/payroll/2026`).
+   - **If Step 3 fails**: Return **`403 Forbidden` (Unauthorized)**—meaning *"I know 100% that you are Sara, and Sara is forbidden from deleting Payroll. Logging in again will not change this."*
+
 ![2.1. Identification vs. Authentication vs. Authorization Architecture Diagram](images/02-21-identification-vs-authentication-vs-a.svg)
 
 ---
@@ -190,6 +258,17 @@ $argon2id$v=19$m=65536,t=3,p=4$c29tZXJhbmRvbXNhbHQ$RdescudvJCsgt3ub+b+dWRWJTmaaJ
 ```
 
 ### 2.4. Multi-Factor Authentication (MFA): TOTP vs. Passkeys (WebAuthn / FIDO2)
+
+#### Why Traditional 6-Digit MFA Codes Still Get Phished
+Most people assume adding a 6-digit Google Authenticator (`TOTP`) or SMS code makes an account unhackable. Unfortunately, modern attackers use **Real-Time Adversary-in-the-Middle (`AitM`) Reverse Proxies** (e.g., Evilginx):
+1. You click a convincing link to `paypa1-security.com` (an attacker-controlled proxy mirroring the real `paypal.com` page).
+2. You type your password **and** your live 6-digit `TOTP` code into the fake page.
+3. Within `50 milliseconds`, the attacker's server forwards both your password and that still-valid 6-digit code to the real `paypal.com`, steals the resulting session cookie, and owns your account! Because a human typed the code, **nothing checked whether the domain in the address bar was genuine**.
+
+#### How Passkeys (`WebAuthn` / `FIDO2`) Make Phishing Mathematically Impossible
+**Passkeys** replace shared passwords and 6-digit codes with **origin-bound public-key cryptography** stored inside your phone or laptop's hardware **Secure Enclave / TPM**:
+- When you register on `paypal.com`, your device generates a unique `Ed25519`/`ES256` keypair tied strictly to the exact string `rpId = "paypal.com"` and sends **only the Public Key** to PayPal's server.
+- Later, if you accidentally visit `paypa1-security.com`, your browser inspects the real TLS domain (`paypa1-security.com`), sees that no Passkey exists for `paypa1-security.com`, and **refuses to sign anything**. Even if tricked into signing, the cryptographic signature embeds `origin = "https://paypa1-security.com"`, which the real `paypal.com` server immediately rejects!
 
 | MFA Mechanism | How It Works | Phishing Resistant? | Operational Trade-Off |
 | :--- | :--- | :--- | :--- |
@@ -268,6 +347,20 @@ Because stateless JWTs remain valid until `exp`, production systems split lifeti
 - **Browser Storage**: Avoid `localStorage` (accessible to any XSS payload). Prefer `HttpOnly` cookies (with `SameSite` + CSRF protection) or a **Backend-for-Frontend (BFF)** that keeps tokens entirely server-side.
 
 ### 3.3. Modern Alternatives to JWT (PASETO, Phantom Tokens, API Keys, HMAC, Biscuits)
+
+While JWTs are ubiquitous, they carry painful trade-offs: their Base64 payloads are readable by anyone, they cannot be revoked instantly without re-introducing server state, and historical JWT libraries suffered catastrophic `alg` header bugs. Modern architectures solve these limits with five specialized patterns:
+
+1. **The Phantom Token Pattern (Best of Both Worlds for API Gateways)**:
+   - **How it works**: Outside your network, mobile and browser clients receive only a **random, meaningless opaque token** (`tok_8f92a...`). When a request hits your **API Gateway**, the Gateway looks up that opaque token in Redis / the `IdP` (`O(1)` instant revocation check!), swaps it for a rich internal signed `JWT`, and forwards the `JWT` to internal microservices.
+   - **Why engineers love it**: External attackers see zero internal claims (`user_id`, `roles`, `tenant_id` never leak to browsers), revoking an opaque token at the Gateway takes `1ms`, and internal microservices still enjoy fast stateless `JWT` verification!
+2. **PASETO (*Platform-Agnostic Security Tokens*)**:
+   - **How it works**: Replaces JWT's dangerous "choose-your-own-algorithm" JSON header with rigid versioned suites: `v4.public` always uses `Ed25519` asymmetric signatures, and `v4.local` always uses `XChaCha20-Poly1305` authenticated **encryption** (hiding payload contents completely).
+3. **Prefixed API Keys (`sk_live_...`) + Hashed Storage**:
+   - **How it works**: Used by developer platforms (Stripe, GitHub, OpenAI) for server-to-server scripts. Adding a human-readable prefix like `sk_live_` lets GitHub Secret Scanning automatically detect and revoke accidentally committed keys within seconds, while the provider stores only `SHA-256(api_key)` in its database (just like a password!).
+4. **HMAC Request Signing (`AWS SigV4` / Webhook Verification)**:
+   - **How it works**: Instead of sending a bearer secret over the wire, the caller computes `HMAC-SHA256(secret_key, HTTP_Method + URI + Timestamp + SHA256(Body))` and sends only that signature. Even if an attacker intercepts the request, they neither learn the `secret_key` nor can they tamper with a single byte of the JSON body or replay it 10 minutes later!
+5. **Macaroons & Biscuits (Offline Token Attenuation)**:
+   - **How it works**: Imagine Microservice A holds a token allowing `read` and `write` on `folder:42`, and wants to ask untrusted Worker B to *only read* `file:99` for the next 60 seconds. With **Biscuits** (public-key Datalog caveats), Microservice A can append a restriction (*caveat*) directly onto the token **offline in 0.1ms without calling the Auth Server**—and Worker B mathematically cannot strip that restriction off!
 
 | Token Architecture | Cryptographic Model | Payload Confidential? | Instant Revocation? | Primary System Design Fit |
 | :--- | :--- | :--- | :--- | :--- |
@@ -576,7 +669,16 @@ Choosing the wrong cryptographic primitive (e.g., using raw `AES-ECB`, using `SH
 
 Cloud Key Management Services (AWS KMS, GCP Cloud KMS, HashiCorp Vault Transit) enforce payload limits (typically `4 KB`–`64 KB`) because the **Root Key / Key Encryption Key (KEK)** never leaves the tamper-resistant **Hardware Security Module (HSM)**.
 
-To encrypt gigabytes of database records, S3 files, or PII columns—and to enable instantaneous cryptographic key rotation—systems use **Envelope Encryption**:
+To encrypt gigabytes of database records, S3 files, or PII columns—and to enable instantaneous cryptographic key rotation—systems use **Envelope Encryption** (two-tier key hierarchy):
+
+1. **Write (Encryption) Path — Step by Step**:
+   - **Step 1**: Your application asks KMS (`GenerateDataKey`) for a brand-new `256-bit` **Data Encryption Key (`DEK`)**. KMS returns **two copies**: the `Plaintext DEK` (for immediate use in RAM) and the `Encrypted DEK` (wrapped under the HSM's unexportable root **Key Encryption Key, `KEK`**).
+   - **Step 2**: Locally in application RAM, your service encrypts the large file or PII row at gigabytes-per-second using `AES-256-GCM` with the `Plaintext DEK`, then **immediately zeroes the `Plaintext DEK` from memory**.
+   - **Step 3**: Your service stores the `Ciphertext` **right alongside** the tiny `Encrypted DEK` inside PostgreSQL or S3.
+2. **Read (Decryption) Path — Step by Step**:
+   - Your service reads the row from PostgreSQL, sends *only* the tiny `Encrypted DEK` (`~64 bytes`) over the network to KMS (`Decrypt`), receives the `Plaintext DEK` in RAM, decrypts the row locally, and discards the `Plaintext DEK`.
+3. **Why This Architecture Is Magical for Key Rotation & Access Revocation**:
+   - If you ever need to rotate your master key across `500 TB` of S3 backups, you **do not re-encrypt 500 TB of files**—you simply re-wrap the tiny `Encrypted DEKs` under `KEK_v2`! And in an emergency breach, disabling the single `KEK` policy in KMS instantly renders all `500 TB` of stolen database dumps mathematically unreadable.
 
 ![6.2. Envelope Encryption with KMS / HSM Architecture Diagram](images/11-62-envelope-encryption-with-kms-hsm.svg)
 
