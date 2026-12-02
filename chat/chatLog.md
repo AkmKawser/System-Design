@@ -2844,3 +2844,24 @@ This file records the chronological session log of all user requests, architectu
   - Verified zero rendering errors across all 221 markdown files via `engine/scripts/audit_rendering.py --all` and pushed to `origin/main` per Universal Rules 1–3.
 - **Agent Response**:
   - Confirmed Rule 20 codification, pure `.svg` vector embedding in `Security_and_IAM.md`, and atomic replacement of all 12 diagrams in Google Doc tab `t.gxuw2zdfib3o` at `3840px` Ultra 4K HD resolution.
+
+
+---
+
+## 📅 Session 127: Authoring & Inserting Opening Section `0. Foundations: What Is Identity and Access Management (IAM)?`
+
+- **Timestamp**: 2026-12-02
+- **User Instruction**:
+  > *"1st you should have written about Identity and Access Management (IAM) in https://docs.google.com/document/d/1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY/edit?tab=t.gxuw2zdfib3o"*
+- **Agentic Log**:
+  - Authored opening foundational section **`0. Foundations: What Is Identity and Access Management (IAM)?`** at the very beginning of [`Security_and_IAM.md`](../topics/0.FUNDAMENTALS/Security%20and%20IAM/output/Note_version-1_Security_and_IAM/Security_and_IAM.md) covering:
+    - `0.1. Core Definition & Mental Model` (4-part runtime IAM decision equation + Hospital Smart-Badge lifecycle analogy).
+    - `0.2. Core Building Blocks of IAM` (Principal, Identifier vs. Credential, Resource, Action, Policy & Context).
+    - `0.3. The 4 Pillars of IAM & Runtime Control Plane` (IGA Lifecycle, AuthN, AuthZ, Audit & Accountability; `IdP` / `PEP` / `PDP` runtime separation).
+    - `0.4. Workforce IAM vs. Customer IAM (CIAM) vs. Workload IAM` architectural comparison matrix.
+  - Compiled [`00-iam-four-pillars-and-control-plane.svg`](../topics/0.FUNDAMENTALS/Security%20and%20IAM/output/Note_version-1_Security_and_IAM/images/00-iam-four-pillars-and-control-plane.svg) (100% pure native vector `<svg><text>`, zero `<foreignObject>`) and its Ultra 4K HD (`3840×1317 px`) companion `.png` per Universal Rule 20.
+  - Surgically inserted styled Section `0` at index `686` (directly before `1. Part 1: ...`) in Google Doc `1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY` tab `t.gxuw2zdfib3o` (`Security_and_IAM`) via `gdocs mutate batch`, preserving all existing content and user study highlights in Sections 1–6.
+  - Normalized paragraph named styles (`NORMAL_TEXT`) and bullet glyph styles (`11pt` `#202124`) after visual verification in Playwright (`1440×950`), closed Playwright, and cleaned up temporary screenshots.
+  - Verified zero rendering errors across all 221 markdown files via `engine/scripts/audit_rendering.py` and pushed to `origin/main` per Universal Rules 1–3.
+- **Agent Response**:
+  - Confirmed addition of `0. Foundations: What Is Identity and Access Management (IAM)?` (with pure Vector `.svg` + `3840×1317 px` Ultra 4K HD diagram and styled tables) at the top of both `Security_and_IAM.md` and Google Doc tab `t.gxuw2zdfib3o`.
