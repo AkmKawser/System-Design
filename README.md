@@ -182,7 +182,7 @@ All interactions in this repository are governed by the Universal Rules document
 16. **Rule 16: Isolated Book Encapsulation & Concise Naming Protocol (Max Length Limits)** — Every PDF book must reside in its own dedicated subfolder under `Data_Ingestion/Books/<short_slug>/` (folder max 25 chars, PDF max 30 chars, no spaces/special chars) co-locating all extracted assets.
 17. **Rule 17: Standalone Animated SVG & Diagram Style Guide (Vector & Animation Standards)** — Standalone theme-adaptive animated SVGs complying with [`architecture/diagram_style_guide.md`](architecture/diagram_style_guide.md) across all diagram archetypes.
 18. **Rule 18: Strict Prohibition of ASCII Diagrams** — Text/box-drawing ASCII diagrams are permanently banned; all diagrams must be formal graphical vectors.
-19. **Rule 19: Pre-Rendered Diagram & Document Sync Hygiene** — Automated diagram compilation, hyphenated naming, dedicated dividers, and LF line endings via `prepare_doc_for_sync.py`.
+19. **Rule 19: Pre-Rendered Diagram & Document Sync Hygiene** — Automated diagram compilation (`prepare_doc_for_sync.py`), hyphenated naming, dedicated dividers, LF line endings, zero Playwright doc inspection, centered charts (`600pt` on `698pt` canvases), and dynamic full-canvas table widths (`sum = 698.0pt` on wide docs, never hardcoded narrow `468pt`).
 20. **Rule 20: Mandatory Vector (`.svg`) & Ultra 4K HD (`>= 3840px`) Visual Asset Standard** — All images and diagrams must be produced in lossless pure Vector (`.svg`) with Ultra 4K HD (`>= 3840px` width) rendering.
 
 ---

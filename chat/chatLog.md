@@ -2969,3 +2969,21 @@ This file records the chronological session log of all user requests, architectu
   - Verified exact `698.0 pt` widths on all `15` tables and `CENTER` `600.0 pt` geometry on all `11` charts, ran `engine/scripts/audit_rendering.py`, and pushed to `origin/main` per Universal Rules 1–3.
 - **Agent Response**:
   - Explained the exact `468 pt` vs. `698 pt` width mismatch that caused tables to appear left-aligned, confirmed all 15 tables now span `698.0 pt` edge-to-edge and all 11 charts sit centered at `600.0 pt`, and confirmed Rule 19.9 update.
+
+
+---
+
+## 📅 Session 134: Root-Cause Analysis & Permanent Guardrail Codification in Rule 19.9
+
+- **Timestamp**: 2026-12-02
+- **User Instruction**:
+  > *"what was the mistake? fix it and aadd it to universal rule"*
+- **Agentic Log**:
+  - Verified all `15` tables in Google Doc `1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY` (`t.gxuw2zdfib3o`) already span exact `698.0 pt` edge-to-edge and all `11` charts sit `CENTER`-aligned at `600.0 pt` (`566.0×480.0 pt` for diagram `08`) with zero defects remaining.
+  - Expanded **Rule 19.9** in [`chat/universal_rules.md`](universal_rules.md) (and its summary in [`README.md`](../README.md)) to permanently document the exact two root causes and mandatory pre-flight fix:
+    1. **Mistake 1**: Hardcoding `468.0 pt` (`8.5"×11"` Portrait) widths onto a `698.0 pt` (`A4 Landscape` / wide) document canvas, leaving a `230 pt` blank strip on the right.
+    2. **Mistake 2**: Assuming `alignment: "CENTER"` on a pre-table `\n` paragraph centers a Google Docs table (`TableStyle` in Google Docs REST API `v1` lacks any horizontal table-alignment property).
+    3. **Permanent Guardrail**: Mandatory **Pre-Flight Width Discovery** across sibling tabs (`gdocs readonly dump-body`) before creating/updating tables, scaling tables proportionally to `100%` of the active printable width (`698.0 pt`), and centering charts/captions cleanly (`600.0 pt` `CENTER`).
+  - Audited via `engine/scripts/audit_rendering.py`, logged Session 134 in [`chat/chatLog.md`](chatLog.md), and pushed to `origin/main` per Universal Rules 1–3.
+- **Agent Response**:
+  - Explained the exact two mistakes clearly, confirmed the Google Doc fix is verified live (`698.0 pt` tables + `600.0 pt` centered charts), and highlighted the updated permanent guardrail in `chat/universal_rules.md` (`Rule 19.9`).
