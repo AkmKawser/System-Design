@@ -2,8 +2,6 @@
 
 This document is the **comprehensive, publication-grade topic curriculum and architectural syllabus** for the entire **System-Design** repository. It details all foundational engineering domains, object-oriented low-level design patterns, distributed high-level architectures, and real-world industrial case studies to be discussed and mastered across **0.FUNDAMENTALS**, **1.LLD**, and **2.HLD**.
 
----
-
 ## 🧭 Repository Quick Links
 
 - **Repository Overview & Landing**: [`README.md`](../../README.md)
@@ -12,50 +10,9 @@ This document is the **comprehensive, publication-grade topic curriculum and arc
 - **Permanent Operational Rules**: [`chat/universal_rules.md`](../../chat/universal_rules.md)
 - **Full Activity Transcript**: [`chat/chatLog.md`](../../chat/chatLog.md)
 
----
-
 ## 🏛️ End-to-End Architectural Curriculum Flow
 
-```mermaid
-flowchart TD
-    ROOT["System-Design Master Curriculum"]
-    
-    ROOT --> F0["0.FUNDAMENTALS (Core Engineering Foundations)"]
-    ROOT --> L1["1.LLD (Low-Level Design & Object Modeling)"]
-    ROOT --> H2["2.HLD (High-Level Design & Distributed Systems)"]
-
-    subgraph F0_SUB["0.FUNDAMENTALS Core Modules"]
-        F_REQ["0.1 System Requirements Engineering"]
-        F_SDLC["0.2 Software Development Lifecycle (SDLC)"]
-        F_ARCH["0.3 Software Architecture & Modeling"]
-        F_BACK["0.4 Science of Language Frameworks (Backend)"]
-        F_FRONT["0.5 Science of Design Systems (Frontend)"]
-        F_STACK["0.6 Technology Stack Selection Guide"]
-        F_API["0.7 API Architecture and Design"]
-        F_NET["0.8 Computer Networking for Distributed Systems"]
-        F_SEC["0.9 Security, Identity & Access Management (IAM)"]
-    end
-
-    subgraph L1_SUB["1.LLD Core Modules"]
-        L_PAT["1.1 Software Design Patterns & Anti-Patterns"]
-        L_UML["1.2 UML 2.5 Metamodels & 3-Tier Multi-Modeling"]
-    end
-
-    subgraph H2_SUB["2.HLD Core Modules"]
-        H_DIST["2.1 Distributed Foundations & Invariants"]
-        H_INGRESS["2.2 Traffic Ingress, Edge & Load Balancing"]
-        H_STORAGE["2.3 Distributed Storage, Sharding & Replication"]
-        H_CACHE["2.4 Distributed Caching Architectures"]
-        H_STREAM["2.5 Messaging & Stream Processing"]
-        H_RESIL["2.6 Resilience, Fault Tolerance & Security"]
-        H_OBSERV["2.7 Distributed Observability & Telemetry"]
-        H_CASE["2.8 12 Canonical System Blueprints"]
-    end
-
-    F0 --> F0_SUB
-    L1 --> L1_SUB
-    H2 --> H2_SUB
-```
+![End-to-End Architectural Curriculum Flow Diagram](images/01-end-to-end-architectural-curriculum-flow.svg)
 
 ---
 
@@ -85,8 +42,6 @@ flowchart TD
      - Memory budgets: Working set estimation (Pareto 80/20 rule for cache sizing).
      - Server capacity sizing and Little's Law applications.
 
----
-
 ### Module 0.2: Software Development Lifecycle (SDLC)
 - **Directory**: [`topics/0.FUNDAMENTALS/Software Development Lifecycle/`](../0.FUNDAMENTALS/Software%20Development%20Lifecycle/)
 - **Detailed Topics Discussed**:
@@ -109,8 +64,6 @@ flowchart TD
      - Progressive delivery strategies: Blue-Green deployments, Canary rollouts, Feature flags (toggles).
      - SRE Operational Metrics: Service Level Indicators (SLI), Service Level Objectives (SLO), Mean Time to Detect (MTTD), Mean Time to Repair (MTTR).
 
----
-
 ### Module 0.3: Software Architecture and Modeling
 - **Directory**: [`topics/0.FUNDAMENTALS/Software Architecture and Modeling/`](../0.FUNDAMENTALS/Software%20Architecture%20and%20Modeling/)
 - **Detailed Sub-Modules Discussed**:
@@ -132,8 +85,6 @@ flowchart TD
     - Kruchten 4+1 View Model: Logical, Development, Process, Physical views centered around Use Case Scenarios.
     - Simon Brown's C4 Model: Context, Container, Component, and Code architectural hierarchy.
     - Rozanski & Woods Viewpoints & Perspectives: Structural, Behavioral, Information, Security, and Operational perspectives.
-
----
 
 ### Module 0.4: Science of Language Frameworks [Backend]
 - **Directory**: [`topics/0.FUNDAMENTALS/Science of Language Frameworks [Backend]/`](../0.FUNDAMENTALS/Science%20of%20Language%20Frameworks%20[Backend]/)
@@ -158,8 +109,6 @@ flowchart TD
   5. **Resilience & Production Readiness**:
      - Circuit breakers (Resilience4j), Bulkheads, Rate limiters, Health check probes, and OpenTelemetry instrumentation.
 
----
-
 ### Module 0.5: Science of Design Systems [Front End]
 - **Directory**: [`topics/0.FUNDAMENTALS/Design System [Front End]/`](../0.FUNDAMENTALS/Design%20System%20[Front%20End]/)
 - **Detailed Topics Discussed**:
@@ -181,8 +130,6 @@ flowchart TD
      - Visual regression testing with Playwright and Chromatic.
      - Monorepo package distribution via Turborepo or Nx.
 
----
-
 ### Module 0.6: Technology Stack Selection Guide
 - **Directory**: [`topics/0.FUNDAMENTALS/Select Technology Stack/`](../0.FUNDAMENTALS/Select%20Technology%20Stack/)
 - **Core Deliverable**: [`Technology_Stack_Selection_Guide.md`](../0.FUNDAMENTALS/Select%20Technology%20Stack/Technology_Stack_Selection_Guide.md)
@@ -198,8 +145,6 @@ flowchart TD
   3. **Multi-Criteria Decision Analysis (MCDA / MCDM)**:
      - Weighted scoring matrices for comparing technology candidates.
      - Proof-of-Concept (PoC) spike methodology and formulating ADR justifications.
-
----
 
 ### Module 0.7: API Architecture and Design
 - **Directory**: [`topics/0.FUNDAMENTALS/API Architecture and Design/`](../0.FUNDAMENTALS/API%20Architecture%20and%20Design/)
@@ -223,8 +168,6 @@ flowchart TD
      - Stateless JWT vs. Stateful sessions, RS256 asymmetric cryptographic signing.
      - Mutual TLS (mTLS) for zero-trust service communication.
      - Distributed tracing header propagation (W3C TraceContext: `traceparent`, `tracestate`).
-
----
 
 ### Module 0.8: Computer Networking for Distributed Systems
 - **Directory**: [`topics/0.FUNDAMENTALS/Networking/`](../0.FUNDAMENTALS/Networking/)
@@ -255,8 +198,6 @@ flowchart TD
      - Overlay networks (VXLAN) in container orchestration (Kubernetes CNI).
      - SYN flood defenses (`syncookies`), DDoS mitigation, network packet analysis (`tcpdump`, Wireshark), diagnostic CLI tooling (`ping`, `traceroute`, `ss`, `dig`).
 
----
-
 ### Module 0.9: Security, Identity & Access Management (IAM)
 - **Directory**: [`topics/0.FUNDAMENTALS/Security and IAM/`](../0.FUNDAMENTALS/Security%20and%20IAM/)
 - **Core Deliverable**: [`Security_and_IAM.md`](../0.FUNDAMENTALS/Security%20and%20IAM/output/Note_version-1_Security_and_IAM/Security_and_IAM.md)
@@ -285,8 +226,6 @@ flowchart TD
   6. **Applied Cryptography, Secrets & Workload Identity**:
      - Symmetric encryption (`AES-256-GCM`, `ChaCha20-Poly1305`), Asymmetric encryption (`RSA`, `X25519` / `Ed25519`), Envelope Encryption with KMS / HSMs.
      - Centralized Secrets Management (HashiCorp Vault, dynamic short-lived database credentials, automated key rotation) and **SPIFFE / SPIRE** cryptographic workload identity.
-
----
 
 ## 🧩 1. LLD (Low-Level Design & Object-Oriented Modeling)
 
@@ -324,11 +263,9 @@ flowchart TD
   5. **Anti-Patterns & Code Smells**:
      - God Object, Spaghetti Code, Golden Hammer, Premature Optimization, Feature Envy, Long Parameter Lists.
 
----
-
 ### Module 1.2: UML 2.5 Metamodels & 3-Tier Multi-Modeling
-- **Directory**: [`topics/1.LLD/UML-DIAGRAMMING/`](../1.LLD/UML-DIAGRAMMING/)
-- **Outputs**: [`001_uml_2_5_taxonomy`](../1.LLD/UML-DIAGRAMMING/output/query_UML-DIAGRAMMING/001_uml_2_5_taxonomy_structural_vs_behavioral.md), [`002_sequence_diagram`](../1.LLD/UML-DIAGRAMMING/output/query_UML-DIAGRAMMING/002_sequence_diagram_and_object_interactions.md).
+- **Directory**: [`topics/0.FUNDAMENTALS/System Requirements/UML-DIAGRAMMING/`](../0.FUNDAMENTALS/System%20Requirements/UML-DIAGRAMMING/)
+- **Outputs**: [`001_uml_2_5_taxonomy`](../0.FUNDAMENTALS/System%20Requirements/UML-DIAGRAMMING/output/query_UML-DIAGRAMMING/001_uml_2_5_taxonomy_structural_vs_behavioral.md), [`002_sequence_diagram`](../0.FUNDAMENTALS/System%20Requirements/UML-DIAGRAMMING/output/query_UML-DIAGRAMMING/002_sequence_diagram_and_object_interactions.md).
 - **Detailed Topics Discussed**:
   1. **OMG UML 2.5 Metamodels & Taxonomy**:
      - Full classification of all 14 official UML diagrams (Structural vs. Behavioral vs. Interaction).
@@ -345,8 +282,6 @@ flowchart TD
      - **Layer 1: Concrete Object-Oriented Code**: Production-grade Java 21 implementation (records, sealed classes, pattern matching).
      - **Layer 2: Formal UML Diagram**: Precise graphical Mermaid and PlantUML specifications.
      - **Layer 3: Runtime Execution & Memory State**: Physical JVM heap object references, stack frame activation records, and pointer graphs.
-
----
 
 ## 🌐 2. HLD (High-Level Design & Distributed Systems)
 
@@ -374,8 +309,6 @@ flowchart TD
      - **Paxos** (Classic vs. Multi-Paxos) and **ZooKeeper Atomic Broadcast (ZAB)**.
      - Distributed state stores: `etcd`, HashiCorp Consul, ZooKeeper.
      - Quorum mathematics (`W + R > N`, strict vs. sloppy quorums), Split-Brain mitigation, and Fencing Tokens.
-
----
 
 ### Module 2.2: Traffic Ingress, Edge Networking & Load Balancing
 - **Directory**: [`topics/2.HLD/2.LOAD_BALANCING_TRAFFIC_INGRESS/`](../2.HLD/2.LOAD_BALANCING_TRAFFIC_INGRESS/)
@@ -408,8 +341,6 @@ flowchart TD
      - Multi-Region Redis clusters with transactional Lua scripts.
      - Load shedding, concurrency limits, and adaptive throttling.
 
----
-
 ### Module 2.3: Distributed Storage, Sharding & Replication
 - **Directory**: [`topics/2.HLD/3.DISTRIBUTED_STORAGE_CACHING/`](../2.HLD/3.DISTRIBUTED_STORAGE_CACHING/)
 - **Detailed Topics Discussed**:
@@ -432,8 +363,6 @@ flowchart TD
      - **Saga Pattern**: Choreography (event-driven) vs. Orchestration (state machine) with compensating transactions.
      - **Transactional Outbox Pattern**: Decoupling database mutations from messaging queues via Debezium Change Data Capture (CDC).
 
----
-
 ### Module 2.4: Distributed Caching Architectures
 - **Directory**: [`topics/2.HLD/3.DISTRIBUTED_STORAGE_CACHING/`](../2.HLD/3.DISTRIBUTED_STORAGE_CACHING/)
 - **Detailed Topics Discussed**:
@@ -454,8 +383,6 @@ flowchart TD
   5. **Distributed Locks**:
      - Redis Redlock algorithm, ZooKeeper ephemeral sequential nodes, PostgreSQL advisory locks.
 
----
-
 ### Module 2.5: Asynchronous Messaging & Real-Time Stream Processing
 - **Directory**: [`topics/2.HLD/4.STREAMING_ASYNCHRONOUS_SYSTEMS/`](../2.HLD/4.STREAMING_ASYNCHRONOUS_SYSTEMS/)
 - **Detailed Topics Discussed**:
@@ -473,8 +400,6 @@ flowchart TD
      - At-Most-Once, At-Least-Once, and Exactly-Once Semantics (EOS).
      - Distributed idempotency keys, duplicate elimination, and transactional producers/consumers.
 
----
-
 ### Module 2.6: Distributed Resilience, Fault Tolerance & Security
 - **Directory**: [`topics/2.HLD/5.DISTRIBUTED_RESILIENCE_OBSERVABILITY/`](../2.HLD/5.DISTRIBUTED_RESILIENCE_OBSERVABILITY/)
 - **Detailed Topics Discussed**:
@@ -490,8 +415,6 @@ flowchart TD
      - Mutual TLS (mTLS) with SPIFFE/SPIRE cryptographic workload identity.
      - Centralized secrets management (HashiCorp Vault, AWS Secrets Manager).
 
----
-
 ### Module 2.7: Distributed Observability & Operational Telemetry
 - **Directory**: [`topics/2.HLD/5.DISTRIBUTED_RESILIENCE_OBSERVABILITY/`](../2.HLD/5.DISTRIBUTED_RESILIENCE_OBSERVABILITY/)
 - **Detailed Topics Discussed**:
@@ -503,8 +426,6 @@ flowchart TD
      - Deep vs. Shallow liveness/readiness probes.
      - Blue-Green deployments, Canary rollouts with automated metric rollback.
      - **Chaos Engineering**: Injecting network latency, packet loss, and node failure (Chaos Mesh, Chaos Monkey).
-
----
 
 ### Module 2.8: Canonical Real-World Distributed System Case Studies
 - **Directory**: [`topics/2.HLD/6.SYSTEM_DESIGN_CASE_STUDIES/`](../2.HLD/6.SYSTEM_DESIGN_CASE_STUDIES/)
