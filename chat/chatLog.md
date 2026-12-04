@@ -3153,3 +3153,18 @@ This file records the chronological session log of all user requests, architectu
   - Audited rendering via `python engine/scripts/audit_rendering.py`, logged Session 144 in [`chat/chatLog.md`](chatLog.md), and pushed to `origin/main` per Universal Rules 1–3.
 - **Agent Response**:
   - Delivered the complete page-indexed CQRS breakdown extracted via `pdfcraft` from Chris Richardson's *Microservices Patterns*.
+
+
+---
+
+## 📅 Session 145: Complete Catalog of All Architectural Patterns in `microservices-patterns.pdf` via PdfCraft
+
+- **Timestamp**: 2026-12-05
+- **User Instruction**:
+  > *"list down all the architectural patterns discussed in this book"*
+- **Agentic Log**:
+  - Used `pdfcraft` MCP (`doc_open`, `bookmark_list`, `text_find` with `query: "Pattern:"`, `text_extract`, `doc_close`) on [`microservices-patterns.pdf`](../topics/2.HLD/0.GENERIC%20BOOKS/Data_Ingestion/Books/microservices-patterns/microservices-patterns.pdf) to extract Section `1.6.3 Overview of the Microservice architecture pattern language` (`PDF pp. 53–58` / `Book pp. 23–28`, `Figures 1.10–1.15`) and all **`44` formal `Pattern:` callout definition boxes** across Chapters `1–13` (`PDF pp. 70–477` / `Book pp. 40–447`), plus the **6 parent/generalization pattern nodes** from the Chapter 1 pattern-language graphs (`Database per service`, `Service registry`, `Domain-specific protocol`, `Multiple services per host`, `Single service per host`, `Service deployment platform`).
+  - Verified the exact constant page offset (`Book Page = PDF Page - 30`) across Chapters `1–13`.
+  - Audited rendering via `python engine/scripts/audit_rendering.py`, logged Session 145 in [`chat/chatLog.md`](chatLog.md), and pushed to `origin/main` per Universal Rules 1–3.
+- **Agent Response**:
+  - Presented the complete 44-pattern formal catalog (plus the 6 pattern-language graph parent nodes) grouped by Chris Richardson's taxonomy with Chapter, Book Page, PDF Page, and 1-sentence core definitions.
