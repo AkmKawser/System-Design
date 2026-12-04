@@ -29,7 +29,7 @@ flowchart TD
     User(["User Queries & Instructions"]) <--> Agent(["AI Agent Core"])
     
     subgraph Control_Plane ["Control Plane & Operations"]
-        Rules["chat/universal_rules.md (22 Operational Invariants)"]
+        Rules["chat/universal_rules.md (23 Operational Invariants)"]
         ChatLog["chat/chatLog.md (Full-Fidelity Activity Log)"]
         Nav["index.md & topics/outline/outline.md (Master Catalogs)"]
         StyleGuide["architecture/diagram_style_guide.md (Vector Animation Standards)"]
@@ -83,7 +83,7 @@ System-Design/
 │   └── scripts/                              # audit_rendering.py, extract_chapters.py, etc.
 │
 ├── chat/                                     # Governance, Logging & Rules Subsystem
-│   ├── universal_rules.md                    # 22 Permanent Operational Invariants
+│   ├── universal_rules.md                    # 23 Permanent Operational Invariants
 │   └── chatLog.md                            # Full-fidelity chronological activity transcript
 │
 ├── Upcoming Updates/                         # Strategic Roadmaps & Forward-Looking Blueprints
@@ -194,6 +194,7 @@ All interactions in this repository are governed by the Universal Rules document
 20. **Rule 20: Mandatory Vector (`.svg`) & Ultra 4K HD (`>= 3840px`) Visual Asset Standard** — All images and diagrams must be produced in lossless pure Vector (`.svg`) with Ultra 4K HD (`>= 3840px` width) rendering.
 21. **Rule 21: Zero-Deletion Invariant & Mandatory HITL Approval on User-Shared Google Docs** — Never delete or remove existing content from a user-shared Google Doc link (only non-destructive additions allowed; replacements always require explicit HITL approval).
 22. **Rule 22: Mandatory Live Document Read Before Inspecting or Adding Content to Shared Google Docs** — Always fetch and read the latest live version of a user-shared Google Doc (and its exact `--tab` / `#heading`) whenever a doc link is posted and strictly before adding any content, never relying on stale cached dumps or local `.md` files.
+23. **Rule 23: Formatting Parity & Non-Destructive Formatting Hygiene on Shared Google Docs** — Always match the existing document's exact formatting (headings, spacing, bullets, bold lead-ins, table widths/styles) when adding new content, and proactively fix formatting inconsistencies without deleting content.
 
 ---
 

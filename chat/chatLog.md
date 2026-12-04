@@ -3205,3 +3205,21 @@ This file records the chronological session log of all user requests, architectu
   - Audited repository rendering via `python engine/scripts/audit_rendering.py`, logged Session 147 in [`chat/chatLog.md`](chatLog.md), and pushed to `origin/main` per Universal Rules 1–3.
 - **Agent Response**:
   - Confirmed live non-destructive insertion of all three groups into Google Doc tab `t.xlbamg66amln` with verification metrics (`482` elements, `28` images, `3` tables preserved).
+
+
+---
+
+## 📅 Session 148: Codifying Universal Rule 23 (Formatting Parity) & Fixing Formatting + Table 1 Ordering in Tab `t.xlbamg66amln`
+
+- **Timestamp**: 2026-12-05
+- **User Instruction**:
+  > *"also add a rule to fix the formatiing. and when adding neww content follow the existing formatiing of the doc file. the ordering of the 1st table paterns is wrong. fix that. https://docs.google.com/document/d/1ZQeIwLXWqNBSeZQJrwiWpcQGnssX2VdTemhMzWAVwdY/edit?tab=t.xlbamg66amln#heading=h.ur32vct2bgfn"*
+- **Agentic Log**:
+  - Codified **Universal Rule 23: Formatting Parity & Non-Destructive Formatting Hygiene on Shared Google Docs** in [`chat/universal_rules.md`](universal_rules.md) and indexed it in [`README.md`](../README.md) (`23 Operational Invariants`).
+  - Performed a live pre-read (`gdocs readonly dump-body` on `t.xlbamg66amln`, **Rule 22**) and resolved all formatting & ordering discrepancies without deleting content (**Rule 21**):
+    1. Normalized mismatched heading styles (`3. Distributed Data & Consistency Patterns` and `5. Workflow & Coordination Patterns` from `HEADING_1` → `HEADING_2`; `3.4 Transactional Outbox Pattern` from `SUBTITLE` → `HEADING_3`; `0` remaining `HEADING_1`/`SUBTITLE` mismatches).
+    2. Applied `spaceBelow: 10 PT` across `98` newly added `NORMAL_TEXT`/bullet paragraphs and bolded all `44` matched lead-in labels (`In Plain English:`, `Strengths:`, `Weaknesses:`, `Production Stacks:`, `Fix:`, etc.) to match the existing document typography.
+    3. Fixed **Table 1 (`#, Pattern Category, Patterns`)** ordering and coverage via `gdocs mutate update-table` (`10×3` = header + Sections `1`–`9` in exact document order, fixing the off-by-one `#` numbering and adding Sections `1`, `8`, `9`, plus all new `3.8–7.7` subsections) and auto-fitted column widths to `[45, 167, 486]` (`698pt` full-canvas width per **Rule 19.9**).
+  - Verified live post-edit state, ran `python engine/scripts/audit_rendering.py`, logged Session 148 in [`chat/chatLog.md`](chatLog.md), and pushed to `origin/main` per Universal Rules 1–3.
+- **Agent Response**:
+  - Confirmed codification of Universal Rule 23 and live verification of Table 1 ordering (`1–9`, `698pt`) and full formatting parity across tab `t.xlbamg66amln`.

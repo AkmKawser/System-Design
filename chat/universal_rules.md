@@ -239,6 +239,12 @@ These rules are permanent operational constraints. The agent must enforce them p
   2. **Mandatory Pre-Write Live Refresh**: Immediately before executing any `insert`, `append`, or formatting command on a shared Google Doc, perform a fresh live read (`gdocs readonly read`, `gdocs readonly structure`, and/or `gdocs readonly dump-body` for the exact `--tab`) to capture up-to-the-second text, active comments, `headingId` anchors, and exact UTF-16 character offsets (`startIndex`/`endIndex`) so new additions never drift, duplicate user edits, or corrupt existing blocks.
   3. **Exact Tab & Heading Targeting**: Always parse and honor the `tab=` ID and `#heading=` anchor from the user's shared URL during both the live pre-read and any subsequent content insertion.
 
+### Rule 23: Formatting Parity & Non-Destructive Formatting Hygiene on Shared Google Docs
+- **Directive**: **Whenever adding new content to an existing Google Doc, ALWAYS inspect and replicate the document's existing formatting conventions—and proactively fix formatting inconsistencies across the document without deleting content.**
+- **Strict Invariants**:
+  1. **Match Existing Typography & Structure**: Before inserting new sections, inspect the live doc's `namedStyleType` hierarchy (`TITLE`, `HEADING_2`, `HEADING_3`, `HEADING_4`), paragraph spacing (`spaceBelow` / `spaceAbove`), bullet list presets, inline bold lead-ins (`Strengths:`, `Weaknesses:`, `Production Stacks:`, etc.), inline code font/shading (`Roboto Mono`), and table widths/header styles, and apply the exact same formatting to all new additions.
+  2. **Proactive Formatting Repair**: Normalize mismatched heading levels (e.g., `HEADING_1` or `SUBTITLE` used where `HEADING_2` / `HEADING_3` belongs), missing paragraph spacing, missing bold lead-ins, and out-of-order/incomplete summary tables—strictly preserving existing prose and assets under Rule 21.
+
 ---
 
 ## 🏛️ 2. Finalized Repository Architecture & Output Guidelines (Learning-Roadmap Architecture)
