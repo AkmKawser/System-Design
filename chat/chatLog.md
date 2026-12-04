@@ -3186,3 +3186,22 @@ This file records the chronological session log of all user requests, architectu
   - Left the Google Doc untouched per **Universal Rule 21**, audited rendering via `python engine/scripts/audit_rendering.py`, logged Session 146 in [`chat/chatLog.md`](chatLog.md), and pushed to `origin/main` per Universal Rules 1–3.
 - **Agent Response**:
   - Delivered a structured gap report comparing live tab `t.xlbamg66amln` against *Microservices Patterns*, *Software Architecture: Patterns, Antipatterns, and Pitfalls*, and core Cloud Design Patterns, separating must-add architectural patterns from patterns belonging in other tabs (`1. Architecture Styles`, Testing/DevOps, Observability).
+
+
+---
+
+## 📅 Session 147: Non-Destructive Insertion of Missing Stubs, Distributed Patterns & Section 9 Antipatterns/Pitfalls into Tab `t.xlbamg66amln`
+
+- **Timestamp**: 2026-12-05
+- **User Instruction**:
+  > *"add all three"*
+- **Agentic Log**:
+  - Enforced **Universal Rule 22** (fresh `gdocs readonly dump-body` pre-read on `t.xlbamg66amln`, `339` elements, `endIndex: 29957`) and **Universal Rule 21** (100% non-destructive additions in reverse character-index order from `29956` down to `18008`, zero deletions).
+  - Inserted all three approved groups with plain-English intuition, everyday analogies, mechanics, and trade-offs (respecting **Rule 6** and **Rule 9**):
+    1. **Filled the `4` stub patterns:** `4.5 Ambassador` distinction + `Trade-Off Analysis`, `6.3 Ambulance / Priority Queue vs. 6.4 Dead Letter Queue (DLQ)` (`Conceptual Theory`, `Step-by-Step Poison-Message Recovery`, `Trade-Off Analysis`), and `7.2 Clean Architecture / Onion Architecture` (`Conceptual Theory`, 4 concentric rings, Hexagonal vs. Clean/Onion, `Trade-Off Analysis`).
+    2. **Added `12` missing distributed & microservice pattern subsections:** `3.8 Database per Service`, `3.9 Transactional Inbox (Idempotent Consumer) & Polling Publisher`, `4.7 Service Discovery`, `4.8 Service Mesh & Microservice Chassis`, `5.5 Event Contracts (Fat vs. Thin)`, `5.6 Claim Check Pattern`, `5.7 Competing Consumers & Queue-Based Load Leveling`, `6.7 Retry with Exponential Backoff & Full Jitter`, `6.8 Rate Limiting (Token Bucket) & Load Shedding`, `6.9 Leader Election (Leases & Fencing Tokens)`, `7.6 Service Decomposition (Business Capability vs. DDD Subdomain)`, and `7.7 Domain Logic Patterns (Transaction Script, Domain Model, Aggregate & Domain Event)`.
+    3. **Added Section `9. Architectural Antipatterns & Pitfalls`:** `9.1 Architectural Antipatterns` (*Architecture by Implication*, *Architecture Sinkhole*, *Overcentralization*, *Stamp Coupling*, *Stovepipe Architecture*) and `9.2 Architectural Pitfalls` (*Frozen Caveman*, *Grains of Sand*, *Microservice All the Things*).
+  - Verified post-edit live Google Doc state via `gdocs readonly dump-body` (`Elements=482`, `endIndex=48546`, `imgs=28`, `tbls=3` — all original images, tables, and headings intact).
+  - Audited repository rendering via `python engine/scripts/audit_rendering.py`, logged Session 147 in [`chat/chatLog.md`](chatLog.md), and pushed to `origin/main` per Universal Rules 1–3.
+- **Agent Response**:
+  - Confirmed live non-destructive insertion of all three groups into Google Doc tab `t.xlbamg66amln` with verification metrics (`482` elements, `28` images, `3` tables preserved).
