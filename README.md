@@ -184,6 +184,7 @@ All interactions in this repository are governed by the Universal Rules document
 18. **Rule 18: Strict Prohibition of ASCII Diagrams** — Text/box-drawing ASCII diagrams are permanently banned; all diagrams must be formal graphical vectors.
 19. **Rule 19: Pre-Rendered Diagram & Document Sync Hygiene** — Automated diagram compilation (`prepare_doc_for_sync.py`), hyphenated naming, dedicated dividers, LF line endings, zero Playwright doc inspection, centered charts (`600pt` on `698pt` canvases), and dynamic full-canvas table widths (`sum = 698.0pt` on wide docs, never hardcoded narrow `468pt`).
 20. **Rule 20: Mandatory Vector (`.svg`) & Ultra 4K HD (`>= 3840px`) Visual Asset Standard** — All images and diagrams must be produced in lossless pure Vector (`.svg`) with Ultra 4K HD (`>= 3840px` width) rendering.
+21. **Rule 21: Zero-Deletion Invariant & Mandatory HITL Approval on User-Shared Google Docs** — Never delete or remove existing content from a user-shared Google Doc link (only non-destructive additions allowed; replacements always require explicit HITL approval).
 
 ---
 

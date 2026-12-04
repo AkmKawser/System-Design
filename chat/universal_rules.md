@@ -225,6 +225,13 @@ These rules are permanent operational constraints. The agent must enforce them p
   2. **Ultra 4K HD Resolution (`>= 3840px` Width)**: Vector viewports must scale cleanly to `width="3840"` (4K UHD), and whenever a target platform requires a raster image (such as Google Docs API, which rejects `.svg` inline uploads), the companion `.png` must be rendered directly from the vector SVG at **Ultra 4K HD resolution (`>= 3840px` horizontal pixel width)** with crisp vector anti-aliasing and a clean opaque white canvas.
   3. **Zero Compression Blur**: Lossy low-bitrate JPEG compression or sub-4K upscaling is strictly forbidden; all technical schematics must preserve razor-sharp typography and vector edge fidelity.
 
+### Rule 21: Zero-Deletion Invariant & Mandatory HITL Approval on User-Shared Google Docs
+- **Directive**: **NEVER delete or remove ANY existing content inside a Google Doc link (or tab) shared by the user.** The agent is **permitted only to ADD / INSERT new content** (`insertText`, `append`, surgical `--index`/`--after`/`--before` insertions) and apply non-destructive formatting/styling—it has **ZERO permission to delete, clear, or wipe existing document content**.
+- **Strict Enforcement & Mandatory HITL Protocol**:
+  1. **Prohibited Destructive Operations**: Never run `delete`, `delete-range`, `deleteContentRange`, `clear`, `write --clear`, `--replace-all`, `delete-tab`, `delete-row`, `delete-column`, `delete-doc`, or unapproved `replace` / `replace-image-safe` (which deletes an inline object) on any user-shared Google Doc.
+  2. **Mandatory HITL Confirmation for Replacements**: Whenever fixing, upgrading, resizing, or updating an existing shared document would require **replacing or overwriting any existing text, paragraph, table, image, or section**, the agent **MUST STOP and explicitly ask the user via Human-in-the-Loop (HITL) approval**—listing the exact existing content/ranges to be replaced and why—before executing any replacement.
+  3. **Default Non-Destructive Mode**: Without explicit HITL user confirmation in the current turn, treat all existing user content in shared Google Docs as immutable (`append` / `insert` additions only, never deletions).
+
 ---
 
 ## 🏛️ 2. Finalized Repository Architecture & Output Guidelines (Learning-Roadmap Architecture)

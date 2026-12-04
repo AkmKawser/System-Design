@@ -3035,3 +3035,18 @@ This file records the chronological session log of all user requests, architectu
   - Audited via `engine/scripts/audit_rendering.py`, logged Session 137 in [`chat/chatLog.md`](chatLog.md), and pushed to `origin/main` per Universal Rules 1–3.
 - **Agent Response**:
   - Delivered a structured engineering & Universal Rules review scorecard with exact findings across typography/layout, diagrams, pedagogical depth, and conceptual completeness, offering to upgrade both the Google Doc tab and source Markdown on confirmation.
+
+
+---
+
+## 📅 Session 138: Codifying Universal Rule 21 (Zero-Deletion Invariant & Mandatory HITL Approval on Shared Google Docs)
+
+- **Timestamp**: 2026-12-04
+- **User Instruction**:
+  > *"also make anotehr rule. never delete anything in the doc link i share. you caaan add content . but you do not have permission to delete or remove anything from that doc. you have ask me as HITL if i want to replace some content. but you can never delete. make this universaal rulie."*
+- **Agentic Log**:
+  - Codified **Universal Rule 21: Zero-Deletion Invariant & Mandatory HITL Approval on User-Shared Google Docs** in [`chat/universal_rules.md`](universal_rules.md) and its summary index in [`README.md`](../README.md).
+  - Explicitly forbids any destructive Google Docs operation (`delete`, `delete-range`, `deleteContentRange`, `clear`, `--replace-all`, `delete-tab`, `delete-row`, `delete-column`, `delete-doc`, or unapproved replacements) on user-shared Google Doc links: additions/insertions and non-destructive styling are allowed, while any content replacement requires explicit HITL user confirmation first.
+  - Verified rendering via `engine/scripts/audit_rendering.py`, logged Session 138 in [`chat/chatLog.md`](chatLog.md), and pushed to `origin/main` per Universal Rules 1–3.
+- **Agent Response**:
+  - Confirmed codification of Universal Rule 21 across `chat/universal_rules.md` and `README.md`.
