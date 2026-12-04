@@ -3098,3 +3098,19 @@ This file records the chronological session log of all user requests, architectu
   - Executed `python engine/scripts/audit_rendering.py`, logged Session 141 in [`chat/chatLog.md`](chatLog.md), and pushed changes to `origin/main` per Universal Rules 1–3.
 - **Agent Response**:
   - Confirmed codification of Universal Rule 22 in `chat/universal_rules.md` and `README.md`.
+
+
+---
+
+## 📅 Session 142: Installing & Registering PdfCraft MCP Server (`pdfcraft`)
+
+- **Timestamp**: 2026-12-05
+- **User Instruction**:
+  > *"install https://craft.wiki/apps/pdfcraft/ai-agents/"*
+- **Agentic Log**:
+  - Fetched and parsed `https://craft.wiki/apps/pdfcraft/ai-agents/`, read Antigravity's `agy-customizations` MCP server documentation, and inspected the user's global MCP configuration (`C:\Users\USER\.gemini\config\mcp_config.json`).
+  - Verified that PdfCraft (`v0.23.2`) is already installed locally at `C:\Program Files\ArtCraft\PdfCraft\pdfcraft-cli.exe` alongside `wordcraft`, `vectorcraft`, `photocraft`, and `filmcraft`.
+  - Tested `pdfcraft-cli.exe mcp` over stdio JSON-RPC (`initialize`, `tools/list`, and `tools/call` `doc_open` against `arch-patterns.pdf`), confirming a clean `2025-06-18` MCP handshake (`217` native tools exposed, `0` errors).
+  - Registered `"pdfcraft"` (`"command": "C:\\Program Files\\ArtCraft\\PdfCraft\\pdfcraft-cli.exe"`, `"args": ["mcp"]`) in `C:\Users\USER\.gemini\config\mcp_config.json` matching `wordcraft` and `filmcraft`, validated JSON syntax, audited repository markdown (`python engine/scripts/audit_rendering.py`), logged Session 142 in [`chat/chatLog.md`](chatLog.md), and pushed to `origin/main` per Universal Rules 1–3.
+- **Agent Response**:
+  - Confirmed `pdfcraft` (`v0.23.2`) registration in `C:\Users\USER\.gemini\config\mcp_config.json`, verified stdio MCP operation (`217` tools), and noted how to refresh/reload MCP servers in Antigravity (`... > MCP Servers`) if needed for the active window.
