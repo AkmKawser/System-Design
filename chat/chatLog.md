@@ -3133,3 +3133,23 @@ This file records the chronological session log of all user requests, architectu
   - Audited rendering via `python engine/scripts/audit_rendering.py`, logged Session 143 in [`chat/chatLog.md`](chatLog.md), and committed/pushed all changes to `origin/main` per Universal Rules 1–3.
 - **Agent Response**:
   - Confirmed full synchronization of `topics/2.HLD/0.GENERIC BOOKS/` (scaffolding + Rule 16 book encapsulation), `engine/` tree cleanup, catalog updates, rendering audit, and push to `origin/main`.
+
+
+---
+
+## 📅 Session 144: Locating & Extracting CQRS from `microservices-patterns.pdf` Using PdfCraft MCP
+
+- **Timestamp**: 2026-12-05
+- **User Instruction**:
+  > *"USING PDF CRAFT can you find out CQRS from topics\2.HLD\0.GENERIC BOOKS\Data_Ingestion\Books\microservices-patterns\microservices-patterns.pdf"*
+- **Agentic Log**:
+  - Used the live `pdfcraft` MCP server (`doc_open`, `bookmark_list`, `text_find`, `text_extract`, `doc_close`) directly on [`microservices-patterns.pdf`](../topics/2.HLD/0.GENERIC%20BOOKS/Data_Ingestion/Books/microservices-patterns/microservices-patterns.pdf) (`522` PDF pages).
+  - Located **`119` total occurrences** of `"CQRS"` across the book (`0` warnings) and mapped the exact outline hierarchy in **Chapter 7 (*Implementing queries in a microservice architecture*)**:
+    - **`7.2 Using the CQRS pattern`** — PDF pp. `258–266` (Book pp. `228–236`)
+    - **`7.3 Designing CQRS views`** — PDF pp. `266–272` (Book pp. `236–242`)
+    - **`7.4 Implementing a CQRS view with AWS DynamoDB`** — PDF pp. `272–282` (Book pp. `242–252`)
+    - **`7.5 Summary`** — PDF p. `282` (Book p. `252`), plus cross-chapter references on PDF pp. `56`, `91–93`, `190`, `213–214`, `232`, `301`, `351`, `359`, `476`, and index pp. `506–516`.
+  - Extracted and synthesized all 25 core CQRS pages (`PDF pp. 258–282`), covering FTGO query motivations (`findOrderHistory()` & `findAvailableRestaurants()`), intra-service vs. standalone query-service topologies (`Figures 7.8–7.10`), datastore selection (`Table 7.1`), DAO concurrency & monotonic `max(eventId)` duplicate filtering (`Figure 7.11`), consistency watermark tokens, S3 archive + snapshot view rebuilds, and the full Java + DynamoDB GSI implementation (`Listings 7.1–7.5`, `Figures 7.12–7.14`).
+  - Audited rendering via `python engine/scripts/audit_rendering.py`, logged Session 144 in [`chat/chatLog.md`](chatLog.md), and pushed to `origin/main` per Universal Rules 1–3.
+- **Agent Response**:
+  - Delivered the complete page-indexed CQRS breakdown extracted via `pdfcraft` from Chris Richardson's *Microservices Patterns*.
