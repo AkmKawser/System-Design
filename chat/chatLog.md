@@ -3239,3 +3239,18 @@ This file records the chronological session log of all user requests, architectu
   - Audited rendering via `python engine/scripts/audit_rendering.py`, logged Session 149 in [`chat/chatLog.md`](chatLog.md), and pushed to `origin/main` per Universal Rules 1–3.
 - **Agent Response**:
   - Confirmed restoration of Table 1's original styling and widths alongside the tightened Universal Rule 23, noting any CLI limitation on resetting `foregroundColor` inside table cells if still present.
+
+
+---
+
+## 📅 Session 150: Fixing Table 1 Newline-Based Ordering & Removing Section `1.` Row (`1..7`)
+
+- **Timestamp**: 2026-12-05
+- **User Instruction**:
+  > *"why would you restore? also the ordering was new line based. fix the orderring also remove 1. and re make ordering"*
+- **Agentic Log**:
+  - Updated **Table 1** (`#, Pattern Category, Patterns`) in tab `t.xlbamg66amln` via `gdocs mutate update-table` (`table1_rows_v2.json`), removing `1. Foundational Architecture Taxonomy & Granularity Spectrum` (and `8. Master Decision Matrix`) and renumbering Categories `1`–`7` (`Presentation & Interaction` → `Distributed Data & Consistency` → `Edge, Gateway & Ingress` → `Workflow & Coordination` → `Resiliency & Traffic Shaping` → `Domain Decoupling & Modernization` → `Architectural Antipatterns & Pitfalls`).
+  - Formatted every pattern entry in Column 3 on its own newline (`\n`) rather than `" / "` separators, set `[42, 224, 430]` column widths (`696pt`), alternating `#f8f9fa` / `#ffffff` row backgrounds, `START` alignment, `10pt` font size, and bolding on Columns `0`–`1` across all 7 data rows.
+  - Verified live Table 1 (`8×3`) via `gdocs readonly dump-body`, audited markdown rendering via `python engine/scripts/audit_rendering.py`, logged Session 150 in [`chat/chatLog.md`](chatLog.md), and pushed to `origin/main` per Universal Rules 1–3.
+- **Agent Response**:
+  - Confirmed live `8×3` Table 1 update with newline-separated pattern lines across Categories `1`–`7`.
