@@ -232,6 +232,13 @@ These rules are permanent operational constraints. The agent must enforce them p
   2. **Mandatory HITL Confirmation for Replacements**: Whenever fixing, upgrading, resizing, or updating an existing shared document would require **replacing or overwriting any existing text, paragraph, table, image, or section**, the agent **MUST STOP and explicitly ask the user via Human-in-the-Loop (HITL) approval**—listing the exact existing content/ranges to be replaced and why—before executing any replacement.
   3. **Default Non-Destructive Mode**: Without explicit HITL user confirmation in the current turn, treat all existing user content in shared Google Docs as immutable (`append` / `insert` additions only, never deletions).
 
+### Rule 22: Mandatory Live Document Read Before Inspecting or Adding Content to Shared Google Docs
+- **Directive**: **ALWAYS fetch and read the latest live version of a user-shared Google Doc (and its specific `--tab` / `#heading` anchor) directly from Google Docs whenever the user posts a doc link AND strictly BEFORE adding or inserting any content.**
+- **Strict Invariants**:
+  1. **Zero Stale Cache or Local-Copy Assumption**: Never rely on cached scratch JSON dumps from earlier turns, compacted session summaries, or local repository `.md` files as a substitute for the current live Google Doc—the user may have edited paragraphs, rearranged sections, or added comments in Google Docs since the previous turn.
+  2. **Mandatory Pre-Write Live Refresh**: Immediately before executing any `insert`, `append`, or formatting command on a shared Google Doc, perform a fresh live read (`gdocs readonly read`, `gdocs readonly structure`, and/or `gdocs readonly dump-body` for the exact `--tab`) to capture up-to-the-second text, active comments, `headingId` anchors, and exact UTF-16 character offsets (`startIndex`/`endIndex`) so new additions never drift, duplicate user edits, or corrupt existing blocks.
+  3. **Exact Tab & Heading Targeting**: Always parse and honor the `tab=` ID and `#heading=` anchor from the user's shared URL during both the live pre-read and any subsequent content insertion.
+
 ---
 
 ## 🏛️ 2. Finalized Repository Architecture & Output Guidelines (Learning-Roadmap Architecture)

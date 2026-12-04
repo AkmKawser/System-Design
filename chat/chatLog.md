@@ -3083,3 +3083,18 @@ This file records the chronological session log of all user requests, architectu
   - Ran `python engine/scripts/audit_rendering.py`, appended Session 140 to [`chat/chatLog.md`](chatLog.md), and pushed to `origin/main` per Universal Rules 1–3.
 - **Agent Response**:
   - Provided a concrete readability diagnosis of tab `t.xlbamg66amln` with exact Before/After simplification patterns, Chapter-by-Chapter "Make It Easy" upgrades starting right at `#heading=h.grflmkt7m5wr`, and Rule-21 HITL options before making any doc edits.
+
+
+---
+
+## 📅 Session 141: Codifying Universal Rule 22 (Mandatory Live Document Read Before Adding Content to Shared Google Docs)
+
+- **Timestamp**: 2026-12-05
+- **User Instruction**:
+  > *"also add anotehr universal rule. to  always read the  current doc  version when i post doc link before adding any content."*
+- **Agentic Log**:
+  - Codified **Universal Rule 22: Mandatory Live Document Read Before Inspecting or Adding Content to Shared Google Docs** in [`chat/universal_rules.md`](universal_rules.md) and indexed it in [`README.md`](../README.md) (updating the invariant count to `22`).
+  - Enforces fetching the latest live Google Doc state (`gdocs readonly read` / `structure` / `dump-body` on the exact `--tab` and `#heading` anchor) whenever a Google Doc link is posted and strictly prior to inserting/adding any content, prohibiting reliance on stale scratch dumps from previous turns or local `.md` copies.
+  - Executed `python engine/scripts/audit_rendering.py`, logged Session 141 in [`chat/chatLog.md`](chatLog.md), and pushed changes to `origin/main` per Universal Rules 1–3.
+- **Agent Response**:
+  - Confirmed codification of Universal Rule 22 in `chat/universal_rules.md` and `README.md`.
