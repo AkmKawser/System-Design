@@ -240,10 +240,10 @@ These rules are permanent operational constraints. The agent must enforce them p
   3. **Exact Tab & Heading Targeting**: Always parse and honor the `tab=` ID and `#heading=` anchor from the user's shared URL during both the live pre-read and any subsequent content insertion.
 
 ### Rule 23: Formatting Parity & Non-Destructive Formatting Hygiene on Shared Google Docs
-- **Directive**: **Whenever adding new content to an existing Google Doc, ALWAYS inspect and replicate the document's existing formatting conventions—and proactively fix formatting inconsistencies across the document without deleting content.**
+- **Directive**: **NEVER overwrite or alter the existing formatting/styles of existing content or existing tables in a user-shared Google Doc.** Whenever adding new content or new table rows, inspect and replicate the document's existing formatting conventions on the **new additions only** (unless the user explicitly asks to reformat existing elements).
 - **Strict Invariants**:
-  1. **Match Existing Typography & Structure**: Before inserting new sections, inspect the live doc's `namedStyleType` hierarchy (`TITLE`, `HEADING_2`, `HEADING_3`, `HEADING_4`), paragraph spacing (`spaceBelow` / `spaceAbove`), bullet list presets, inline bold lead-ins (`Strengths:`, `Weaknesses:`, `Production Stacks:`, etc.), inline code font/shading (`Roboto Mono`), and table widths/header styles, and apply the exact same formatting to all new additions.
-  2. **Proactive Formatting Repair**: Normalize mismatched heading levels (e.g., `HEADING_1` or `SUBTITLE` used where `HEADING_2` / `HEADING_3` belongs), missing paragraph spacing, missing bold lead-ins, and out-of-order/incomplete summary tables—strictly preserving existing prose and assets under Rule 21.
+  1. **Preserve Existing Formatting Untouched**: Never run `update-table` (which clones Row 0's header style onto all data rows), `auto-fit-tables` on already-formatted tables, or global style overrides over existing user-formatted sections/headings/tables without explicit user request.
+  2. **Match Existing Typography & Structure on New Additions**: Before inserting new sections or rows, inspect the live doc's `namedStyleType` hierarchy, paragraph spacing (`spaceBelow` / `spaceAbove`), bullet presets, inline bold lead-ins, and table cell styles (background colors, borders, alignments, font sizes, bolding, column widths), and apply the exact same styling to the newly added content.
 
 ---
 
