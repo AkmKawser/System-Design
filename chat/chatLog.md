@@ -3254,3 +3254,18 @@ This file records the chronological session log of all user requests, architectu
   - Verified live Table 1 (`8×3`) via `gdocs readonly dump-body`, audited markdown rendering via `python engine/scripts/audit_rendering.py`, logged Session 150 in [`chat/chatLog.md`](chatLog.md), and pushed to `origin/main` per Universal Rules 1–3.
 - **Agent Response**:
   - Confirmed live `8×3` Table 1 update with newline-separated pattern lines across Categories `1`–`7`.
+
+
+---
+
+## 📅 Session 151: Renumbering Table 1 Patterns to `1.1–7.2` (HITL-Confirmed Table-Only Update)
+
+- **Timestamp**: 2026-12-05
+- **User Instruction**:
+  > *"the ordering is wrong. why its 2.1? it should sstart f rom 1.1."*
+  > *(HITL confirmation: "Renumber only Table 1 (1.1 through 7.2) and leave the doc headings as 2.1 through 9.2")*
+- **Agentic Log**:
+  - Updated **Table 1** (`8×3`) in tab `t.xlbamg66amln` (`table1_rows_v3.json`) so pattern numbering inside the summary table starts cleanly at **`1.1`** (`1.1–1.5`, `2.1–2.9`, `3.1–3.8`, `4.1–4.7`, `5.1–5.9`, `6.1–6.7`, `7.1–7.2`), with each pattern on its own newline and document headings (`2.1–9.2`) left untouched per HITL selection.
+  - Verified live Table 1 via `gdocs readonly dump-body`, ran `python engine/scripts/audit_rendering.py`, logged Session 151 in [`chat/chatLog.md`](chatLog.md), and pushed to `origin/main` per Universal Rules 1–3.
+- **Agent Response**:
+  - Confirmed live `8×3` Table 1 renumbering (`1.1` through `7.2`) while preserving document body headings (`2.1–9.2`).
