@@ -285,6 +285,8 @@ This document is the **comprehensive, publication-grade topic curriculum and arc
 
 ## 🌐 2. HLD (High-Level Design & Distributed Systems)
 
+- **Shared HLD Reference Bookshelf**: [`topics/2.HLD/0.GENERIC BOOKS/`](../2.HLD/0.GENERIC%20BOOKS/) — Encapsulates foundational cross-module HLD volumes under Rule 16: [`data-intensive-apps.pdf`](../2.HLD/0.GENERIC%20BOOKS/Data_Ingestion/Books/data-intensive-apps/data-intensive-apps.pdf) (*Designing Data-Intensive Applications*) and [`microservices-patterns.pdf`](../2.HLD/0.GENERIC%20BOOKS/Data_Ingestion/Books/microservices-patterns/microservices-patterns.pdf) (*Microservices Patterns*).
+
 ### Module 2.1: Distributed Systems Core Foundations & Theoretical Invariants
 - **Directory**: [`topics/2.HLD/1.DISTRIBUTED_FOUNDATIONS/`](../2.HLD/1.DISTRIBUTED_FOUNDATIONS/)
 - **Detailed Topics Discussed**:

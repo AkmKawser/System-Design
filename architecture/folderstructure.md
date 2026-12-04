@@ -7,10 +7,9 @@ This document details the complete canonical filesystem topology, file naming co
 ## 1. High-Level Repository Tree
 
 ```
-Learning-Roadmap_Project-Structure/
+System-Design/
 ├── README.md                                 # Single root project overview & entry point
 ├── index.md                                  # Master Navigation Catalog: Topics, Queries & Notes
-├── outline.md                                # Single Master Topic Outline: Consolidated Curriculum
 │
 ├── architecture/                             # Architectural Specifications Subsystem
 │   ├── architecture.md                       # Comprehensive Project Architecture & Subsystems
@@ -20,7 +19,7 @@ Learning-Roadmap_Project-Structure/
 │   └── engine.md                             # Scaffolding logic, 3-tier ingestion, RAG & STT rules
 │
 ├── chat/                                     # Governance, Logging & Rules Subsystem
-│   ├── universal_rules.md                    # 16 Permanent Operational Invariants (HITL, Audits, etc.)
+│   ├── universal_rules.md                    # 22 Permanent Operational Invariants (HITL, Audits, etc.)
 │   └── chatLog.md                            # Full-fidelity chronological transcript of all turns
 │
 ├── Upcoming Updates/                         # Strategic Roadmaps & Forward-Looking Blueprints
@@ -62,11 +61,12 @@ Learning-Roadmap_Project-Structure/
 | Path | Type | Owner | Role & Operational Purpose |
 | :--- | :--- | :--- | :--- |
 | `README.md` | File | Agent / User | Single root documentation file providing high-level repository summary. |
-| `outline.md` | File | Agent | Master Navigation Catalog table indexing all topics, queries, and versioned notes. |
+| `index.md` | File | Agent | Master Navigation Catalog table indexing all topics, queries, and versioned notes. |
+| `topics/outline/outline.md` | File | Agent | Dedicated Master Topic Curriculum Outline consolidating all learning tracks. |
 | `architecture/architecture.md` | File | Agent | Detailed system design, subsystem blueprints, data flow diagrams, and lifecycle. |
 | `architecture/folderstructure.md` | File | Agent | Canonical filesystem tree and directory naming conventions (this file). |
 | `engine/engine.md` | File | Agent | Autonomous engine rules: leaf discovery, automated scaffolding, Two-Tier RAG, Playwright, STT. |
-| `chat/universal_rules.md` | File | Agent / User | 11 permanent operational invariants (HITL Git confirmation, rendering audits, logging). |
+| `chat/universal_rules.md` | File | Agent / User | 22 permanent operational invariants (HITL Git confirmation, rendering audits, logging, live doc pre-read). |
 | `chat/chatLog.md` | File | Agent | Full-fidelity chronological conversation and background action transcript. |
 | `topics/` | Directory | User / Agent | Root container hosting all learning topics and roadmaps. |
 | `topics/<topic>/outline_<topic>.md` | File | User | Topic manifest specifying which subfolder is the terminal leaf node. |

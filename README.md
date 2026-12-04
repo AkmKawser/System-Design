@@ -22,7 +22,7 @@ The repository is organized into distinct operational and domain subsystems:
 4. **`chat/`**: Permanent governance invariants ([`chat/universal_rules.md`](chat/universal_rules.md)) and full-fidelity chronological session transcript ([`chat/chatLog.md`](chat/chatLog.md)).
 5. **`topics/`**: Domain knowledge root hosting all learning topics (Fundamentals, LLD, HLD), structured into modular leaf nodes with standardized `Data_Ingestion/`, `template/`, and `output/` directories.
 6. **`index.md`**: Master navigation catalog indexing all topics, query deliverables, and versioned notes across the project ([`index.md`](index.md)).
-7. **`outline.md`**: Consolidated universal topic curriculum outline covering all system design tracks ([`outline.md`](outline.md)).
+7. **`topics/outline/outline.md`**: Consolidated universal topic curriculum outline covering all system design tracks ([`topics/outline/outline.md`](topics/outline/outline.md)).
 
 ```mermaid
 flowchart TD
@@ -31,7 +31,7 @@ flowchart TD
     subgraph Control_Plane ["Control Plane & Operations"]
         Rules["chat/universal_rules.md (22 Operational Invariants)"]
         ChatLog["chat/chatLog.md (Full-Fidelity Activity Log)"]
-        Nav["index.md & outline.md (Master Catalogs)"]
+        Nav["index.md & topics/outline/outline.md (Master Catalogs)"]
         StyleGuide["architecture/diagram_style_guide.md (Vector Animation Standards)"]
     end
     
@@ -66,7 +66,6 @@ flowchart TD
 System-Design/
 ├── README.md                                 # Single root project overview & Master Output Catalog
 ├── index.md                                  # Master Navigation Catalog: Topics, Queries & Notes
-├── outline.md                                # Single Master Topic Outline: Consolidated Curriculum
 ├── .gitbook.yaml                             # GitBook Space & Root Configuration
 ├── gitbook-docs.yaml                         # GitBook Site-Wide Git Sync Architecture
 │
@@ -91,6 +90,8 @@ System-Design/
 │   └── Upcoming Updates.md                   # Shared Agent Memory roadmap & implementation plan
 │
 └── topics/                                   # Domain Knowledge & Learning Roadmaps Root
+    ├── outline/                              # Dedicated Master Curriculum Directory
+    │   └── outline.md                        # Master Detailed Topic Outline
     ├── 0.FUNDAMENTALS/                       # Core Software Engineering Foundations
     │   ├── System Requirements/              # Requirements Engineering & Metamodeling
     │   │   └── UML-DIAGRAMMING/              # Terminal Leaf: template/, Data_Ingestion/Books/umlBook/, output/
@@ -129,11 +130,18 @@ System-Design/
     │           └── query_DESIGN_PATTERNS/    # design_patterns.md & Head First breakdown
     │
     └── 2.HLD/                                # High-Level Design Root
-        └── HLD_Overview/                     # Terminal Leaf: Large-Scale Distributed Architecture
-            ├── template/                     # template.md (custom blueprints)
-            ├── Data_Ingestion/               # Staging & reference documents
-            └── output/
-                └── Note_version-1_HLD_Overview/ # HLD_Overview.md
+        ├── 0.GENERIC BOOKS/                  # Shared HLD Books: data-intensive-apps/, microservices-patterns/
+        ├── HLD_Overview/                     # Terminal Leaf: Large-Scale Distributed Architecture
+        │   ├── template/                     # template.md (custom blueprints)
+        │   ├── Data_Ingestion/               # Staging & reference documents
+        │   └── output/
+        │       └── Note_version-1_HLD_Overview/ # HLD_Overview.md
+        ├── 1.DISTRIBUTED_FOUNDATIONS/        # Terminal Leaf: template/, Data_Ingestion/, output/
+        ├── 2.LOAD_BALANCING_TRAFFIC_INGRESS/ # Terminal Leaf: template/, Data_Ingestion/, output/
+        ├── 3.DISTRIBUTED_STORAGE_CACHING/    # Terminal Leaf: template/, Data_Ingestion/, output/
+        ├── 4.STREAMING_ASYNCHRONOUS_SYSTEMS/ # Terminal Leaf: template/, Data_Ingestion/, output/
+        ├── 5.DISTRIBUTED_RESILIENCE_OBSERVABILITY/ # Terminal Leaf: template/, Data_Ingestion/, output/
+        └── 6.SYSTEM_DESIGN_CASE_STUDIES/     # Terminal Leaf: template/, Data_Ingestion/, output/
 ```
 
 ---
@@ -192,7 +200,7 @@ All interactions in this repository are governed by the Universal Rules document
 ## 🧭 Navigation & Core Documentation
 
 - **Master Navigation Index**: [`index.md`](index.md)
-- **Master Topic Curriculum Outline**: [`outline.md`](outline.md)
+- **Master Topic Curriculum Outline**: [`topics/outline/outline.md`](topics/outline/outline.md)
 - **Live GitBook Portal**: [akmkawser.gitbook.io](https://akmkawser.gitbook.io/)
 - **Visual Workflow & Architecture**: [`architecture/architecture.md`](architecture/architecture.md)
 - **Folder Structure Blueprint**: [`architecture/folderstructure.md`](architecture/folderstructure.md)

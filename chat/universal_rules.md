@@ -249,11 +249,11 @@ These rules are permanent operational constraints. The agent must enforce them p
 System-Design/
 ├── README.md                                 # Single root project overview & Master Output Catalog
 ├── index.md                                  # Master Navigation Catalog: Topics, Queries & Notes
-├── outline.md                                # Single Master Topic Outline (consolidating all curricula)
 ├── .gitbook.yaml                             # GitBook Space & Root Configuration
 ├── gitbook-docs.yaml                         # GitBook Site-Wide Git Sync Architecture
 ├── animated_images/                          # Standalone Animated Vector SVGs
-│   └── ui-api-backend-flow.svg               # Canonical reference animated diagram
+│   ├── ui-api-backend-flow.svg               # Canonical reference animated diagram
+│   └── checkout-sequence-diagram.svg         # 6-participant 12-step sequence diagram animation
 │
 ├── architecture/                             # Architectural Specifications Subsystem
 │   ├── architecture.md                       # Comprehensive Project Architecture & Sequence Lifecycles
@@ -262,11 +262,10 @@ System-Design/
 │
 ├── engine/                                   # Computational & Agentic Engine Subsystem
 │   ├── engine.md                             # Scaffolding logic, Two-Tier ingestion & verification
-│   ├── scripts/                              # audit_rendering.py, extract_chapters.py, etc.
-│   └── Skills_Output/                        # Universal query hub & output staging
+│   └── scripts/                              # audit_rendering.py, prepare_doc_for_sync.py, etc.
 │
 ├── chat/                                     # Governance, Logging & Rules Subsystem
-│   ├── universal_rules.md                    # Permanent Operational Invariants (HITL Git confirmation, etc.)
+│   ├── universal_rules.md                    # 22 Permanent Operational Invariants
 │   └── chatLog.md                            # Full-fidelity chronological activity transcript
 │
 ├── Upcoming Updates/                         # Strategic Roadmaps & Forward-Looking Blueprints
@@ -278,10 +277,11 @@ System-Design/
     │
     ├── 0.FUNDAMENTALS/                       # Core Software Engineering Foundations
     │   ├── System Requirements/
+    │   │   └── UML-DIAGRAMMING/              # Terminal Leaf: template/, Data_Ingestion/Books/umlBook/, output/
     │   ├── Software Development Lifecycle/
     │   ├── Software Architecture and Modeling/
-    │   │   ├── 1.ARCHITECTURE/               # Terminal Leaf: template/, Data_Ingestion/, output/
-    │   │   └── 2.ARCHITECTURE_MODELING/      # Viewpoints & Perspectives reference
+    │   │   ├── 1.ARCHITECTURE/               # Terminal Leaf: 1. Architecture Styles & 2. Architecture Patterns
+    │   │   └── 2.ARCHITECTURE_MODELING/      # Terminal Leaf: Viewpoints & Perspectives reference
     │   ├── Science of Language Frameworks [Backend]/
     │   ├── Design System [Front End]/
     │   ├── Select Technology Stack/
@@ -290,10 +290,10 @@ System-Design/
     │   └── Security and IAM/                 # Terminal Leaf: template/, Data_Ingestion/, output/
     │
     ├── 1.LLD/                                # Low-Level Design Root
-    │   ├── DESIGN_PATTERNS/                  # Terminal Leaf: template/, Data_Ingestion/, output/
-    │   └── UML-DIAGRAMMING/                  # Terminal Leaf: template/, Data_Ingestion/, output/
+    │   └── DESIGN_PATTERNS/                  # Terminal Leaf: template/, Data_Ingestion/, output/
     │
     └── 2.HLD/                                # High-Level Design Root
+        ├── 0.GENERIC BOOKS/                  # Shared HLD Reference Books: data-intensive-apps/, microservices-patterns/
         ├── HLD_Overview/                     # Terminal Leaf: template/, Data_Ingestion/, output/
         ├── 1.DISTRIBUTED_FOUNDATIONS/        # Terminal Leaf: template/, Data_Ingestion/, output/
         ├── 2.LOAD_BALANCING_TRAFFIC_INGRESS/ # Terminal Leaf: template/, Data_Ingestion/, output/
